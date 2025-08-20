@@ -292,7 +292,9 @@ async def create_sale(sale_data: SaleCreate, employee_id: str = "default"):
 @api_router.get("/sales")
 async def get_sales():
     sales = await db.sales.find().sort("date", -1).to_list(100)
-    return sales
+    # Convert ObjectId to string for JSON serialization
+    sales_converted = [convert_objectid_to_str(sale) for sale in sales]
+    return sales_converted
 
 # Analytics endpoints
 @api_router.get("/analytics/top-sellers/{category}")
