@@ -325,17 +325,36 @@ def main():
     
     tester = LiquorStoreAPITester()
     
-    # Test 1: Employee Registration
+    # Test 1: Login with existing admin_2025 credentials
     print("\n📝 AUTHENTICATION TESTS")
-    admin_data = tester.test_employee_registration()
-    if not admin_data:
-        print("❌ Employee registration failed, stopping tests")
-        return 1
+    print("Testing with existing admin credentials: admin_2025/admin123")
     
-    # Test 2: Employee Login
-    if not tester.test_employee_login(admin_data['username'], admin_data['password']):
-        print("❌ Employee login failed, stopping tests")
-        return 1
+    if not tester.test_employee_login("admin_2025", "admin123"):
+        print("❌ Admin login failed. Let's try creating the admin user first...")
+        
+        # Try to register the admin user
+        admin_data = {
+            "username": "admin_2025",
+            "password": "admin123",
+            "role": "admin"
+        }
+        
+        success, response = tester.run_test(
+            "Create Admin User (admin_2025)",
+            "POST",
+            "auth/register",
+            200,
+            data=admin_data
+        )
+        
+        if success:
+            # Now try to login again
+            if not tester.test_employee_login("admin_2025", "admin123"):
+                print("❌ Admin login still failed after registration")
+                return 1
+        else:
+            print("❌ Failed to create admin user, stopping tests")
+            return 1
     
     # Test 3: Inventory Operations
     print("\n📦 INVENTORY TESTS")
