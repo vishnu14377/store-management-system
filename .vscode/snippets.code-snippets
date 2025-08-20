@@ -1,0 +1,61 @@
+{
+  "FastAPI Route": {
+    "prefix": "fastapi-route",
+    "body": [
+      "@api_router.${1|get,post,put,delete|}(\"/${2:endpoint}\")",
+      "async def ${3:function_name}(${4:parameters}):",
+      "    \"\"\"${5:Description}\"\"\"",
+      "    try:",
+      "        ${6:# Implementation}",
+      "        return {\"message\": \"${7:Success message}\"}",
+      "    except Exception as e:",
+      "        raise HTTPException(status_code=500, detail=str(e))"
+    ],
+    "description": "FastAPI route template"
+  },
+  "React Component": {
+    "prefix": "react-component",
+    "body": [
+      "import React, { useState, useEffect } from 'react';",
+      "",
+      "const ${1:ComponentName} = () => {",
+      "  const [${2:state}, set${2/(.*)/${1:/capitalize}/}] = useState(${3:initialValue});",
+      "",
+      "  useEffect(() => {",
+      "    ${4:// Effect logic}",
+      "  }, []);",
+      "",
+      "  return (",
+      "    <div className=\"${5:className}\">",
+      "      ${6:// Component content}",
+      "    </div>",
+      "  );",
+      "};",
+      "",
+      "export default ${1:ComponentName};"
+    ],
+    "description": "React functional component template"
+  },
+  "Tailwind Card": {
+    "prefix": "tw-card",
+    "body": [
+      "<Card className=\"${1:shadow-lg border-0}\">",
+      "  <CardHeader>",
+      "    <CardTitle>${2:Title}</CardTitle>",
+      "  </CardHeader>",
+      "  <CardContent>",
+      "    ${3:// Content}",
+      "  </CardContent>",
+      "</Card>"
+    ],
+    "description": "Tailwind CSS card component"
+  },
+  "MongoDB Query": {
+    "prefix": "mongo-query",
+    "body": [
+      "${1:items} = await db.${2:collection}.${3|find,find_one,insert_one,update_one,delete_one|}(${4:query}).to_list(${5:limit})",
+      "return [${6:Model}(**item) for item in ${1:items}]"
+    ],
+    "description": "MongoDB query template"
+  }
+}
