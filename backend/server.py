@@ -16,8 +16,8 @@ import io
 import pandas as pd
 from passlib.context import CryptContext
 import jwt
-from google.cloud import vision
 import base64
+import requests
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
