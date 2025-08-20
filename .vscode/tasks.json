@@ -33,6 +33,20 @@
       "problemMatcher": []
     },
     {
+      "label": "Initialize SQLite Database",
+      "type": "shell",
+      "command": "python",
+      "args": ["migrate_to_sqlite.py"],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Start Backend",
       "type": "shell",
       "command": "uvicorn",
@@ -88,11 +102,25 @@
       "problemMatcher": []
     },
     {
-      "label": "Run Backend Tests",
+      "label": "Test SQLite Backend",
       "type": "shell",
       "command": "python",
-      "args": ["backend_test.py"],
+      "args": ["backend_test_sqlite.py"],
       "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "View SQLite Database",
+      "type": "shell",
+      "command": "python3",
+      "args": ["-c", "import asyncio; from backend.database import db; asyncio.run(db.execute_query('SELECT name FROM sqlite_master WHERE type=\"table\"'))"],
+      "group": "build",
       "presentation": {
         "echo": true,
         "reveal": "always",
@@ -116,11 +144,12 @@
       "problemMatcher": []
     },
     {
-      "label": "Setup Project",
+      "label": "Setup SQLite Project",
       "dependsOrder": "sequence",
       "dependsOn": [
         "Install Backend Dependencies",
-        "Install Frontend Dependencies"
+        "Install Frontend Dependencies",
+        "Initialize SQLite Database"
       ],
       "group": "build",
       "presentation": {
