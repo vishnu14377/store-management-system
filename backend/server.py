@@ -1,7 +1,6 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, File, UploadFile, BackgroundTasks
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
@@ -9,7 +8,6 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-import sqlite3
 import asyncio
 import json
 import io
@@ -18,15 +16,10 @@ from passlib.context import CryptContext
 import jwt
 import base64
 import requests
-from bson import ObjectId
+from database import db
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
-
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
 
 # Create the main app without a prefix
 app = FastAPI()
@@ -38,7 +31,7 @@ api_router = APIRouter(prefix="/api")
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 # JWT settings
-SECRET_KEY = "your-secret-key-here"
+SECRET_KEY = "your-secret-key-here-change-in-production"
 ALGORITHM = "HS256"
 
 # Google Vision API setup
@@ -122,23 +115,7 @@ class StockAlert(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     resolved_at: Optional[datetime] = None
 
-class SalesAnalytics(BaseModel):
-    category: str
-    top_sellers: List[dict]
-    worst_sellers: List[dict]
-    period: str
-
 # Helper functions
-def convert_objectid_to_str(obj):
-    """Convert MongoDB ObjectId to string recursively"""
-    if isinstance(obj, ObjectId):
-        return str(obj)
-    elif isinstance(obj, dict):
-        return {key: convert_objectid_to_str(value) for key, value in obj.items()}
-    elif isinstance(obj, list):
-        return [convert_objectid_to_str(item) for item in obj]
-    return obj
-
 def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)
 
@@ -163,7 +140,10 @@ async def get_current_user(token: str = None):
 # Authentication endpoints
 @api_router.post("/auth/login")
 async def login(employee_data: EmployeeLogin):
-    employee = await db.employees.find_one({"username": employee_data.username})
+    employee = await db.execute_one(
+        "SELECT * FROM employees WHERE username = ?", 
+        (employee_data.username,)
+    )
     if not employee or not verify_password(employee_data.password, employee["password_hash"]):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     access_token = create_access_token(data={"sub": employee["username"], "role": employee["role"]})
@@ -172,7 +152,10 @@ async def login(employee_data: EmployeeLogin):
 @api_router.post("/auth/register", response_model=Employee)
 async def register_employee(employee_data: EmployeeCreate):
     # Check if username exists
-    existing = await db.employees.find_one({"username": employee_data.username})
+    existing = await db.execute_one(
+        "SELECT id FROM employees WHERE username = ?", 
+        (employee_data.username,)
+    )
     if existing:
         raise HTTPException(status_code=400, detail="Username already exists")
     
@@ -182,55 +165,84 @@ async def register_employee(employee_data: EmployeeCreate):
         password_hash=hashed_password,
         role=employee_data.role
     )
-    await db.employees.insert_one(employee.dict())
+    
+    await db.execute_write(
+        "INSERT INTO employees (id, username, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?)",
+        (employee.id, employee.username, employee.password_hash, employee.role, employee.created_at.isoformat())
+    )
     return employee
 
 # Inventory endpoints
 @api_router.get("/inventory", response_model=List[Inventory])
 async def get_inventory():
-    inventory = await db.inventory.find().to_list(1000)
-    return [Inventory(**item) for item in inventory]
+    inventory_data = await db.execute_query("SELECT * FROM inventory ORDER BY brand")
+    return [Inventory(**{**item, 'created_at': datetime.fromisoformat(item['created_at']), 'updated_at': datetime.fromisoformat(item['updated_at'])}) for item in inventory_data]
 
 @api_router.post("/inventory", response_model=Inventory)
 async def create_inventory_item(item: InventoryCreate):
     inventory_item = Inventory(**item.dict())
-    await db.inventory.insert_one(inventory_item.dict())
+    await db.execute_write(
+        "INSERT INTO inventory (id, brand, size_ml, type, quantity, reorder_level, price, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (inventory_item.id, inventory_item.brand, inventory_item.size_ml, inventory_item.type, 
+         inventory_item.quantity, inventory_item.reorder_level, inventory_item.price,
+         inventory_item.created_at.isoformat(), inventory_item.updated_at.isoformat())
+    )
     return inventory_item
 
 @api_router.put("/inventory/{item_id}")
 async def update_inventory_item(item_id: str, updates: dict):
-    updates["updated_at"] = datetime.now(timezone.utc)
-    await db.inventory.update_one({"id": item_id}, {"$set": updates})
+    updates["updated_at"] = datetime.now(timezone.utc).isoformat()
+    
+    # Build dynamic update query
+    set_clauses = []
+    params = []
+    for key, value in updates.items():
+        set_clauses.append(f"{key} = ?")
+        params.append(value)
+    params.append(item_id)
+    
+    query = f"UPDATE inventory SET {', '.join(set_clauses)} WHERE id = ?"
+    await db.execute_write(query, tuple(params))
     return {"message": "Inventory updated successfully"}
 
 @api_router.delete("/inventory/{item_id}")
 async def delete_inventory_item(item_id: str):
-    await db.inventory.delete_one({"id": item_id})
+    await db.execute_write("DELETE FROM inventory WHERE id = ?", (item_id,))
     return {"message": "Inventory item deleted successfully"}
 
 # Customer endpoints
 @api_router.get("/customers", response_model=List[Customer])
 async def get_customers():
-    customers = await db.customers.find().to_list(1000)
-    return [Customer(**customer) for customer in customers]
+    customers_data = await db.execute_query("SELECT * FROM customers ORDER BY created_at DESC")
+    return [Customer(**{**customer, 'created_at': datetime.fromisoformat(customer['created_at']), 'updated_at': datetime.fromisoformat(customer['updated_at'])}) for customer in customers_data]
 
 @api_router.post("/customers", response_model=Customer)
 async def create_customer(customer_data: CustomerCreate):
     # Check if mobile number exists
-    existing = await db.customers.find_one({"mobile_number": customer_data.mobile_number})
+    existing = await db.execute_one(
+        "SELECT * FROM customers WHERE mobile_number = ?", 
+        (customer_data.mobile_number,)
+    )
     if existing:
-        return Customer(**existing)
+        return Customer(**{**existing, 'created_at': datetime.fromisoformat(existing['created_at']), 'updated_at': datetime.fromisoformat(existing['updated_at'])})
     
     customer = Customer(**customer_data.dict())
-    await db.customers.insert_one(customer.dict())
+    await db.execute_write(
+        "INSERT INTO customers (id, mobile_number, name, points_balance, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+        (customer.id, customer.mobile_number, customer.name, customer.points_balance,
+         customer.created_at.isoformat(), customer.updated_at.isoformat())
+    )
     return customer
 
 @api_router.get("/customers/{mobile_number}")
 async def get_customer_by_mobile(mobile_number: str):
-    customer = await db.customers.find_one({"mobile_number": mobile_number})
+    customer = await db.execute_one(
+        "SELECT * FROM customers WHERE mobile_number = ?", 
+        (mobile_number,)
+    )
     if not customer:
         raise HTTPException(status_code=404, detail="Customer not found")
-    return Customer(**customer)
+    return Customer(**{**customer, 'created_at': datetime.fromisoformat(customer['created_at']), 'updated_at': datetime.fromisoformat(customer['updated_at'])})
 
 # Sales endpoints
 @api_router.post("/sales")
@@ -243,11 +255,18 @@ async def create_sale(sale_data: SaleCreate, employee_id: str = "default"):
     points_earned = int(total_amount // 10) * 10  # 10 points per $10
     
     if sale_data.customer_mobile:
-        customer = await db.customers.find_one({"mobile_number": sale_data.customer_mobile})
+        customer = await db.execute_one(
+            "SELECT * FROM customers WHERE mobile_number = ?",
+            (sale_data.customer_mobile,)
+        )
         if not customer:
             # Create new customer
             new_customer = Customer(mobile_number=sale_data.customer_mobile)
-            await db.customers.insert_one(new_customer.dict())
+            await db.execute_write(
+                "INSERT INTO customers (id, mobile_number, name, points_balance, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (new_customer.id, new_customer.mobile_number, new_customer.name, new_customer.points_balance,
+                 new_customer.created_at.isoformat(), new_customer.updated_at.isoformat())
+            )
             customer = new_customer.dict()
     
     # Create sale
@@ -258,7 +277,12 @@ async def create_sale(sale_data: SaleCreate, employee_id: str = "default"):
         points_redeemed=sale_data.points_to_redeem,
         employee_id=employee_id
     )
-    await db.sales.insert_one(sale.dict())
+    
+    await db.execute_write(
+        "INSERT INTO sales (id, customer_id, total_amount, points_earned, points_redeemed, date, employee_id, pos_transaction_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (sale.id, sale.customer_id, sale.total_amount, sale.points_earned, sale.points_redeemed,
+         sale.date.isoformat(), sale.employee_id, sale.pos_transaction_id)
+    )
     
     # Create sale items and update inventory
     for item in sale_data.items:
@@ -268,20 +292,24 @@ async def create_sale(sale_data: SaleCreate, employee_id: str = "default"):
             quantity=item["quantity"],
             price=item["price"]
         )
-        await db.sale_items.insert_one(sale_item.dict())
+        
+        await db.execute_write(
+            "INSERT INTO sale_items (id, sale_id, inventory_id, quantity, price) VALUES (?, ?, ?, ?, ?)",
+            (sale_item.id, sale_item.sale_id, sale_item.inventory_id, sale_item.quantity, sale_item.price)
+        )
         
         # Update inventory quantity
-        await db.inventory.update_one(
-            {"id": item["inventory_id"]},
-            {"$inc": {"quantity": -item["quantity"]}}
+        await db.execute_write(
+            "UPDATE inventory SET quantity = quantity - ? WHERE id = ?",
+            (item["quantity"], item["inventory_id"])
         )
     
     # Update customer points
     if customer:
         new_points = customer.get("points_balance", 0) + points_earned - sale_data.points_to_redeem
-        await db.customers.update_one(
-            {"id": customer["id"]},
-            {"$set": {"points_balance": new_points}}
+        await db.execute_write(
+            "UPDATE customers SET points_balance = ? WHERE id = ?",
+            (new_points, customer["id"])
         )
     
     # Check for stock alerts
@@ -291,81 +319,88 @@ async def create_sale(sale_data: SaleCreate, employee_id: str = "default"):
 
 @api_router.get("/sales")
 async def get_sales():
-    sales = await db.sales.find().sort("date", -1).to_list(100)
-    # Convert ObjectId to string for JSON serialization
-    sales_converted = [convert_objectid_to_str(sale) for sale in sales]
-    return sales_converted
+    sales_data = await db.execute_query(
+        "SELECT * FROM sales ORDER BY date DESC LIMIT 100"
+    )
+    return sales_data
 
 # Analytics endpoints
 @api_router.get("/analytics/top-sellers/{category}")
 async def get_top_sellers(category: str):
-    pipeline = [
-        {"$lookup": {"from": "inventory", "localField": "inventory_id", "foreignField": "id", "as": "product"}},
-        {"$unwind": "$product"},
-        {"$match": {"product.type": category}},
-        {"$group": {
-            "_id": "$inventory_id", 
-            "total_sold": {"$sum": "$quantity"}, 
-            "product_brand": {"$first": "$product.brand"},
-            "product_size": {"$first": "$product.size_ml"},
-            "product_type": {"$first": "$product.type"}
-        }},
-        {"$sort": {"total_sold": -1}},
-        {"$limit": 10},
-        {"$project": {
-            "inventory_id": "$_id",
-            "total_sold": 1,
+    top_sellers = await db.execute_query("""
+        SELECT 
+            si.inventory_id,
+            SUM(si.quantity) as total_sold,
+            i.brand as product_brand,
+            i.size_ml as product_size,
+            i.type as product_type
+        FROM sale_items si
+        JOIN inventory i ON si.inventory_id = i.id
+        WHERE i.type = ?
+        GROUP BY si.inventory_id, i.brand, i.size_ml, i.type
+        ORDER BY total_sold DESC
+        LIMIT 10
+    """, (category,))
+    
+    # Format response to match MongoDB format
+    formatted_results = []
+    for item in top_sellers:
+        formatted_results.append({
+            "inventory_id": item["inventory_id"],
+            "total_sold": item["total_sold"],
             "product": {
-                "brand": "$product_brand",
-                "size_ml": "$product_size",
-                "type": "$product_type"
-            },
-            "_id": 0
-        }}
-    ]
-    top_sellers = await db.sale_items.aggregate(pipeline).to_list(10)
-    return convert_objectid_to_str(top_sellers)
+                "brand": item["product_brand"],
+                "size_ml": item["product_size"],
+                "type": item["product_type"]
+            }
+        })
+    
+    return formatted_results
 
 @api_router.get("/analytics/worst-sellers/{category}")
 async def get_worst_sellers(category: str):
-    pipeline = [
-        {"$lookup": {"from": "inventory", "localField": "inventory_id", "foreignField": "id", "as": "product"}},
-        {"$unwind": "$product"},
-        {"$match": {"product.type": category}},
-        {"$group": {
-            "_id": "$inventory_id", 
-            "total_sold": {"$sum": "$quantity"}, 
-            "product_brand": {"$first": "$product.brand"},
-            "product_size": {"$first": "$product.size_ml"},
-            "product_type": {"$first": "$product.type"}
-        }},
-        {"$sort": {"total_sold": 1}},
-        {"$limit": 10},
-        {"$project": {
-            "inventory_id": "$_id",
-            "total_sold": 1,
+    worst_sellers = await db.execute_query("""
+        SELECT 
+            si.inventory_id,
+            SUM(si.quantity) as total_sold,
+            i.brand as product_brand,
+            i.size_ml as product_size,
+            i.type as product_type
+        FROM sale_items si
+        JOIN inventory i ON si.inventory_id = i.id
+        WHERE i.type = ?
+        GROUP BY si.inventory_id, i.brand, i.size_ml, i.type
+        ORDER BY total_sold ASC
+        LIMIT 10
+    """, (category,))
+    
+    # Format response to match MongoDB format
+    formatted_results = []
+    for item in worst_sellers:
+        formatted_results.append({
+            "inventory_id": item["inventory_id"],
+            "total_sold": item["total_sold"],
             "product": {
-                "brand": "$product_brand",
-                "size_ml": "$product_size",
-                "type": "$product_type"
-            },
-            "_id": 0
-        }}
-    ]
-    worst_sellers = await db.sale_items.aggregate(pipeline).to_list(10)
-    return convert_objectid_to_str(worst_sellers)
+                "brand": item["product_brand"],
+                "size_ml": item["product_size"],
+                "type": item["product_type"]
+            }
+        })
+    
+    return formatted_results
 
 # Stock alerts
 async def check_stock_alerts():
     # Check for low stock
-    low_stock_items = await db.inventory.find({"$expr": {"$lte": ["$quantity", "$reorder_level"]}}).to_list(100)
+    low_stock_items = await db.execute_query(
+        "SELECT * FROM inventory WHERE quantity <= reorder_level"
+    )
     
     for item in low_stock_items:
-        existing_alert = await db.stock_alerts.find_one({
-            "inventory_id": item["id"],
-            "alert_type": "low_stock",
-            "resolved_at": None
-        })
+        existing_alert = await db.execute_one(
+            "SELECT id FROM stock_alerts WHERE inventory_id = ? AND alert_type = ? AND resolved_at IS NULL",
+            (item["id"], "low_stock")
+        )
         
         if not existing_alert:
             alert = StockAlert(
@@ -373,18 +408,23 @@ async def check_stock_alerts():
                 alert_type="low_stock",
                 message=f"Low stock alert: {item['brand']} {item['size_ml']}ml {item['type']} - Only {item['quantity']} left"
             )
-            await db.stock_alerts.insert_one(alert.dict())
+            await db.execute_write(
+                "INSERT INTO stock_alerts (id, inventory_id, alert_type, message, created_at, resolved_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (alert.id, alert.inventory_id, alert.alert_type, alert.message, alert.created_at.isoformat(), None)
+            )
 
 @api_router.get("/alerts")
 async def get_alerts():
-    alerts = await db.stock_alerts.find({"resolved_at": None}).sort("created_at", -1).to_list(50)
-    return convert_objectid_to_str(alerts)
+    alerts = await db.execute_query(
+        "SELECT * FROM stock_alerts WHERE resolved_at IS NULL ORDER BY created_at DESC LIMIT 50"
+    )
+    return alerts
 
 @api_router.put("/alerts/{alert_id}/resolve")
 async def resolve_alert(alert_id: str):
-    await db.stock_alerts.update_one(
-        {"id": alert_id},
-        {"$set": {"resolved_at": datetime.now(timezone.utc)}}
+    await db.execute_write(
+        "UPDATE stock_alerts SET resolved_at = ? WHERE id = ?",
+        (datetime.now(timezone.utc).isoformat(), alert_id)
     )
     return {"message": "Alert resolved"}
 
@@ -407,17 +447,16 @@ async def process_invoice(file: UploadFile = File(...)):
         # Update inventory based on processed results
         updated_items = []
         for item_data in result:
-            existing_item = await db.inventory.find_one({
-                "brand": item_data["brand"],
-                "size_ml": item_data["size_ml"],
-                "type": item_data["type"]
-            })
+            existing_item = await db.execute_one(
+                "SELECT * FROM inventory WHERE brand = ? AND size_ml = ? AND type = ?",
+                (item_data["brand"], item_data["size_ml"], item_data["type"])
+            )
             
             if existing_item:
                 # Update existing item
-                await db.inventory.update_one(
-                    {"id": existing_item["id"]},
-                    {"$inc": {"quantity": item_data["quantity"]}}
+                await db.execute_write(
+                    "UPDATE inventory SET quantity = quantity + ? WHERE id = ?",
+                    (item_data["quantity"], existing_item["id"])
                 )
                 updated_items.append(f"Updated: {item_data['brand']} +{item_data['quantity']} units")
             else:
@@ -430,7 +469,12 @@ async def process_invoice(file: UploadFile = File(...)):
                     reorder_level=10,  # Default reorder level
                     price=item_data.get("price", 0.0)
                 )
-                await db.inventory.insert_one(new_item.dict())
+                await db.execute_write(
+                    "INSERT INTO inventory (id, brand, size_ml, type, quantity, reorder_level, price, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (new_item.id, new_item.brand, new_item.size_ml, new_item.type,
+                     new_item.quantity, new_item.reorder_level, new_item.price,
+                     new_item.created_at.isoformat(), new_item.updated_at.isoformat())
+                )
                 updated_items.append(f"Created: {item_data['brand']} {item_data['quantity']} units")
         
         return {"message": "Invoice processed successfully", "updates": updated_items}
@@ -457,18 +501,17 @@ async def process_sales_report(file: UploadFile = File(...)):
         processed_items = []
         for sale_data in result:
             # Find matching inventory item
-            existing_item = await db.inventory.find_one({
-                "brand": sale_data["brand"],
-                "size_ml": sale_data.get("size_ml", 0),
-                "type": sale_data.get("type", "")
-            })
+            existing_item = await db.execute_one(
+                "SELECT * FROM inventory WHERE brand = ? AND size_ml = ? AND type = ?",
+                (sale_data["brand"], sale_data.get("size_ml", 0), sale_data.get("type", ""))
+            )
             
             if existing_item:
                 # Deduct quantity from inventory
                 new_quantity = max(0, existing_item["quantity"] - sale_data["quantity"])
-                await db.inventory.update_one(
-                    {"id": existing_item["id"]},
-                    {"$set": {"quantity": new_quantity}}
+                await db.execute_write(
+                    "UPDATE inventory SET quantity = ? WHERE id = ?",
+                    (new_quantity, existing_item["id"])
                 )
                 processed_items.append(f"Deducted: {sale_data['brand']} -{sale_data['quantity']} units")
             else:
@@ -576,22 +619,41 @@ async def process_excel_sales_report(content):
 async def get_dashboard_stats():
     # Get total sales today
     today = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today_str = today.isoformat()
     
-    total_sales_today = await db.sales.count_documents({"date": {"$gte": today}})
-    total_revenue_today = await db.sales.aggregate([
-        {"$match": {"date": {"$gte": today}}},
-        {"$group": {"_id": None, "total": {"$sum": "$total_amount"}}}
-    ]).to_list(1)
+    # Count sales today
+    sales_today_result = await db.execute_one(
+        "SELECT COUNT(*) as count FROM sales WHERE date >= ?",
+        (today_str,)
+    )
+    total_sales_today = sales_today_result["count"] if sales_today_result else 0
     
-    total_customers = await db.customers.count_documents({})
-    low_stock_count = await db.inventory.count_documents({"$expr": {"$lte": ["$quantity", "$reorder_level"]}})
+    # Sum revenue today
+    revenue_today_result = await db.execute_one(
+        "SELECT SUM(total_amount) as total FROM sales WHERE date >= ?",
+        (today_str,)
+    )
+    total_revenue_today = revenue_today_result["total"] if revenue_today_result and revenue_today_result["total"] else 0
+    
+    # Count total customers
+    customers_result = await db.execute_one("SELECT COUNT(*) as count FROM customers")
+    total_customers = customers_result["count"] if customers_result else 0
+    
+    # Count low stock items
+    low_stock_result = await db.execute_one("SELECT COUNT(*) as count FROM inventory WHERE quantity <= reorder_level")
+    low_stock_count = low_stock_result["count"] if low_stock_result else 0
     
     return {
         "sales_today": total_sales_today,
-        "revenue_today": total_revenue_today[0]["total"] if total_revenue_today else 0,
+        "revenue_today": float(total_revenue_today),
         "total_customers": total_customers,
         "low_stock_items": low_stock_count
     }
+
+# Startup event to initialize database
+@app.on_event("startup")
+async def startup():
+    await db.init_database()
 
 # Include the router in the main app
 app.include_router(api_router)
@@ -610,7 +672,3 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    client.close()
