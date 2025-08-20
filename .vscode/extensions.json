@@ -18,6 +18,8 @@
     "ms-vscode.vscode-typescript-next",
     "bradlc.vscode-tailwindcss",
     "steoates.autoimport-es6-ts",
-    "ms-vscode.vscode-typescript-next"
+    "alexcvzz.vscode-sqlite",
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-sqlite"
   ]
 }

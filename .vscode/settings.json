@@ -26,7 +26,8 @@
   
   "files.associations": {
     "*.jsx": "javascriptreact",
-    "*.tsx": "typescriptreact"
+    "*.tsx": "typescriptreact",
+    "*.db": "sqlite"
   },
   
   "editor.tabSize": 2,
@@ -68,5 +69,15 @@
     "javascriptreact",
     "typescript",
     "typescriptreact"
+  ],
+
+  "sqlite.sqlite3": "/usr/bin/sqlite3",
+  "sqltools.connections": [
+    {
+      "name": "SpiritStock SQLite",
+      "driver": "SQLite",
+      "database": "${workspaceFolder}/backend/liquor_store.db",
+      "previewLimit": 50
+    }
   ]
 }
