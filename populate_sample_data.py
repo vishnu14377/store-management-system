@@ -25,6 +25,15 @@ async def populate_sample_data():
     print("🔄 Initializing database...")
     await db.init_database()
     
+    # Clear existing data first
+    print("🧹 Clearing existing data...")
+    await db.execute_write("DELETE FROM sale_items")
+    await db.execute_write("DELETE FROM sales")
+    await db.execute_write("DELETE FROM stock_alerts")
+    await db.execute_write("DELETE FROM customers")
+    await db.execute_write("DELETE FROM inventory")
+    await db.execute_write("DELETE FROM employees")
+    
     print("👥 Creating sample employees...")
     
     # Create admin_2025 user as required
