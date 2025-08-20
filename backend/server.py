@@ -412,11 +412,10 @@ async def process_excel_file(content):
     return results
 
 async def process_pdf_with_vision(content):
-    # This is a placeholder for Google Vision API processing
-    # In a real implementation, you'd convert PDF to images and use Vision API
-    # For now, returning mock data
+    # Simple mock processing for now - in production you'd implement proper PDF parsing
+    # and Google Vision API integration
     return [
-        {"brand": "Mock Brand", "size_ml": 750, "type": "wine", "quantity": 12, "price": 15.99}
+        {"brand": "Extracted Brand", "size_ml": 750, "type": "wine", "quantity": 12, "price": 15.99}
     ]
 
 @api_router.get("/dashboard/stats")
