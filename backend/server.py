@@ -378,7 +378,7 @@ async def check_stock_alerts():
 @api_router.get("/alerts")
 async def get_alerts():
     alerts = await db.stock_alerts.find({"resolved_at": None}).sort("created_at", -1).to_list(50)
-    return alerts
+    return convert_objectid_to_str(alerts)
 
 @api_router.put("/alerts/{alert_id}/resolve")
 async def resolve_alert(alert_id: str):
