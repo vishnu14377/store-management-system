@@ -332,12 +332,28 @@ async def get_worst_sellers(category: str):
         {"$lookup": {"from": "inventory", "localField": "inventory_id", "foreignField": "id", "as": "product"}},
         {"$unwind": "$product"},
         {"$match": {"product.type": category}},
-        {"$group": {"_id": "$inventory_id", "total_sold": {"$sum": "$quantity"}, "product": {"$first": "$product"}}},
+        {"$group": {
+            "_id": "$inventory_id", 
+            "total_sold": {"$sum": "$quantity"}, 
+            "product_brand": {"$first": "$product.brand"},
+            "product_size": {"$first": "$product.size_ml"},
+            "product_type": {"$first": "$product.type"}
+        }},
         {"$sort": {"total_sold": 1}},
-        {"$limit": 10}
+        {"$limit": 10},
+        {"$project": {
+            "inventory_id": "$_id",
+            "total_sold": 1,
+            "product": {
+                "brand": "$product_brand",
+                "size_ml": "$product_size",
+                "type": "$product_type"
+            },
+            "_id": 0
+        }}
     ]
     worst_sellers = await db.sale_items.aggregate(pipeline).to_list(10)
-    return worst_sellers
+    return convert_objectid_to_str(worst_sellers)
 
 # Stock alerts
 async def check_stock_alerts():
