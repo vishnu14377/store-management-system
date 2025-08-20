@@ -129,6 +129,16 @@ class SalesAnalytics(BaseModel):
     period: str
 
 # Helper functions
+def convert_objectid_to_str(obj):
+    """Convert MongoDB ObjectId to string recursively"""
+    if isinstance(obj, ObjectId):
+        return str(obj)
+    elif isinstance(obj, dict):
+        return {key: convert_objectid_to_str(value) for key, value in obj.items()}
+    elif isinstance(obj, list):
+        return [convert_objectid_to_str(item) for item in obj]
+    return obj
+
 def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)
 
