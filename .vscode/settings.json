@@ -1,83 +1,42 @@
 {
-  "python.defaultInterpreterPath": "/root/.venv/bin/python",
-  "python.terminal.activateEnvironment": true,
-  "python.linting.enabled": true,
-  "python.linting.pylintEnabled": true,
-  "python.linting.flake8Enabled": true,
-  "python.formatting.provider": "black",
-  "python.formatting.blackArgs": ["--line-length=88"],
-  "python.sortImports.args": ["--profile", "black"],
-  
-  "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {
-    "source.organizeImports": true,
-    "source.fixAll.eslint": true
-  },
-  
-  "eslint.workingDirectories": ["frontend"],
-  "eslint.format.enable": true,
-  "eslint.codeAction.showDocumentation": {
-    "enable": true
-  },
-  
-  "emmet.includeLanguages": {
-    "javascript": "javascriptreact"
-  },
-  
-  "files.associations": {
-    "*.jsx": "javascriptreact",
-    "*.tsx": "typescriptreact",
-    "*.db": "sqlite"
-  },
-  
-  "editor.tabSize": 2,
-  "editor.insertSpaces": true,
-  "editor.detectIndentation": false,
-  
-  "files.exclude": {
-    "**/node_modules": true,
-    "**/__pycache__": true,
-    "**/.pytest_cache": true,
-    "**/build": true,
-    "**/dist": true
-  },
-  
-  "search.exclude": {
-    "**/node_modules": true,
-    "**/build": true,
-    "**/dist": true,
-    "**/.venv": true
-  },
-  
-  "tailwindCSS.includeLanguages": {
-    "javascript": "javascript",
-    "html": "HTML"
-  },
-  
-  "tailwindCSS.experimental.classRegex": [
-    "tw`([^`]*)",
-    ["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
-    ["classnames\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
-    ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
-  ],
-  
-  "auto-rename-tag.activationOnLanguage": [
-    "html",
-    "xml",
-    "php",
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact"
-  ],
-
-  "sqlite.sqlite3": "/usr/bin/sqlite3",
-  "sqltools.connections": [
-    {
-      "name": "SpiritStock SQLite",
-      "driver": "SQLite",
-      "database": "${workspaceFolder}/backend/liquor_store.db",
-      "previewLimit": 50
-    }
-  ]
+    "python.defaultInterpreterPath": "/root/.venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "python.formatting.provider": "black",
+    "python.formatting.blackArgs": ["--line-length", "88"],
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    },
+    "files.associations": {
+        "*.db": "sqlite"
+    },
+    "sqltools.connections": [
+        {
+            "name": "SpiritStock SQLite",
+            "driver": "SQLite",
+            "database": "${workspaceFolder}/backend/liquor_store.db",
+            "group": "SpiritStock"
+        }
+    ],
+    "emmet.includeLanguages": {
+        "javascript": "javascriptreact"
+    },
+    "editor.quickSuggestions": {
+        "strings": true
+    },
+    "css.validate": false,
+    "tailwindCSS.includeLanguages": {
+        "javascript": "javascript",
+        "html": "HTML"
+    },
+    "tailwindCSS.experimental.classRegex": [
+        "tw`([^`]*)",
+        ["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+        ["classnames\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+        ["cva\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+        ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+    ]
 }
