@@ -1,0 +1,481 @@
+Invoice ID,Supplier Name,Brand,Product Type,Size ML,Quantity Delivered,Unit Cost,Total Cost,Delivery Date
+INV-2025-001,Premium Spirits Wholesale,Jack Daniels,whiskey,750,150,38.50,5775.00,2025-09-05
+INV-2025-002,Premium Spirits Wholesale,Jack Daniels,whiskey,1000,75,48.75,3656.25,2025-09-05
+INV-2025-003,Premium Spirits Wholesale,Jameson Irish Whiskey,whiskey,750,120,35.25,4230.00,2025-09-05
+INV-2025-004,Premium Spirits Wholesale,Crown Royal,whiskey,750,90,42.80,3852.00,2025-09-05
+INV-2025-005,Premium Spirits Wholesale,Makers Mark,whiskey,750,60,39.90,2394.00,2025-09-05
+INV-2025-006,Premium Spirits Wholesale,Wild Turkey,whiskey,750,80,36.75,2940.00,2025-09-05
+INV-2025-007,Premium Spirits Wholesale,Woodford Reserve,whiskey,750,45,55.20,2484.00,2025-09-05
+INV-2025-008,Premium Spirits Wholesale,Bulleit Bourbon,whiskey,750,70,33.40,2338.00,2025-09-05
+INV-2025-009,Premium Spirits Wholesale,Four Roses,whiskey,750,85,31.60,2686.00,2025-09-05
+INV-2025-010,Premium Spirits Wholesale,Buffalo Trace,whiskey,750,95,29.80,2831.00,2025-09-05
+INV-2025-011,Premium Spirits Wholesale,Absolut Vodka,vodka,750,200,24.75,4950.00,2025-09-05
+INV-2025-012,Premium Spirits Wholesale,Absolut Vodka,vodka,1000,100,31.20,3120.00,2025-09-05
+INV-2025-013,Premium Spirits Wholesale,Grey Goose,vodka,750,80,52.30,4184.00,2025-09-05
+INV-2025-014,Premium Spirits Wholesale,Belvedere,vodka,750,60,48.90,2934.00,2025-09-05
+INV-2025-015,Premium Spirits Wholesale,Ketel One,vodka,750,110,36.80,4048.00,2025-09-05
+INV-2025-016,Premium Spirits Wholesale,Titos Vodka,vodka,750,140,28.50,3990.00,2025-09-05
+INV-2025-017,Premium Spirits Wholesale,Stolichnaya,vodka,750,90,25.70,2313.00,2025-09-05
+INV-2025-018,Premium Spirits Wholesale,Smirnoff,vodka,750,160,18.90,3024.00,2025-09-05
+INV-2025-019,Premium Spirits Wholesale,Skyy Vodka,vodka,750,120,22.40,2688.00,2025-09-05
+INV-2025-020,Premium Spirits Wholesale,Pinnacle Vodka,vodka,750,100,19.80,1980.00,2025-09-05
+INV-2025-021,Gin & Spirits Co,Bombay Sapphire Gin,gin,750,130,28.75,3737.50,2025-09-05
+INV-2025-022,Gin & Spirits Co,Tanqueray,gin,750,100,32.40,3240.00,2025-09-05
+INV-2025-023,Gin & Spirits Co,Hendricks,gin,750,70,38.60,2702.00,2025-09-05
+INV-2025-024,Gin & Spirits Co,Beefeater,gin,750,90,26.30,2367.00,2025-09-05
+INV-2025-025,Gin & Spirits Co,Gordons,gin,750,150,19.80,2970.00,2025-09-05
+INV-2025-026,Gin & Spirits Co,Seagrams,gin,750,120,18.40,2208.00,2025-09-05
+INV-2025-027,Gin & Spirits Co,New Amsterdam,gin,750,110,21.60,2376.00,2025-09-05
+INV-2025-028,Gin & Spirits Co,Aviation Gin,gin,750,60,35.70,2142.00,2025-09-05
+INV-2025-029,Gin & Spirits Co,Plymouth Gin,gin,750,80,33.20,2656.00,2025-09-05
+INV-2025-030,Gin & Spirits Co,Monkey 47,gin,500,40,42.80,1712.00,2025-09-05
+INV-2025-031,Tropical Spirits Inc,Captain Morgan Rum,rum,750,180,21.25,3825.00,2025-09-05
+INV-2025-032,Tropical Spirits Inc,Bacardi,rum,750,200,19.80,3960.00,2025-09-05
+INV-2025-033,Tropical Spirits Inc,Malibu,rum,750,120,22.40,2688.00,2025-09-05
+INV-2025-034,Tropical Spirits Inc,Mount Gay,rum,750,70,28.90,2023.00,2025-09-05
+INV-2025-035,Tropical Spirits Inc,Appleton Estate,rum,750,60,31.50,1890.00,2025-09-05
+INV-2025-036,Tropical Spirits Inc,Sailor Jerry,rum,750,100,24.70,2470.00,2025-09-05
+INV-2025-037,Tropical Spirits Inc,Kraken,rum,750,90,26.80,2412.00,2025-09-05
+INV-2025-038,Tropical Spirits Inc,Goslings,rum,750,80,23.60,1888.00,2025-09-05
+INV-2025-039,Tropical Spirits Inc,Don Q,rum,750,110,20.90,2299.00,2025-09-05
+INV-2025-040,Tropical Spirits Inc,Plantation,rum,750,50,35.40,1770.00,2025-09-05
+INV-2025-041,Fine Wine Distributors,Kendall-Jackson Chardonnay,wine,750,150,15.40,2310.00,2025-09-05
+INV-2025-042,Fine Wine Distributors,Kendall-Jackson Cabernet,wine,750,120,16.80,2016.00,2025-09-05
+INV-2025-043,Fine Wine Distributors,Caymus Cabernet,wine,750,60,48.90,2934.00,2025-09-05
+INV-2025-044,Fine Wine Distributors,Silver Oak Cabernet,wine,750,40,72.30,2892.00,2025-09-05
+INV-2025-045,Fine Wine Distributors,Opus One,wine,750,20,285.70,5714.00,2025-09-05
+INV-2025-046,Fine Wine Distributors,Dom Perignon,wine,750,25,165.80,4145.00,2025-09-05
+INV-2025-047,Fine Wine Distributors,Veuve Clicquot,wine,750,80,42.60,3408.00,2025-09-05
+INV-2025-048,Fine Wine Distributors,Moet Chandon,wine,750,100,38.90,3890.00,2025-09-05
+INV-2025-049,Fine Wine Distributors,Cakebread Chardonnay,wine,750,70,35.20,2464.00,2025-09-05
+INV-2025-050,Fine Wine Distributors,Duckhorn Merlot,wine,750,90,42.80,3852.00,2025-09-05
+INV-2025-051,Beer Distributors LLC,Budweiser,beer,355,500,2.10,1050.00,2025-09-05
+INV-2025-052,Beer Distributors LLC,Bud Light,beer,355,600,2.05,1230.00,2025-09-05
+INV-2025-053,Beer Distributors LLC,Coors Light,beer,355,450,2.08,936.00,2025-09-05
+INV-2025-054,Beer Distributors LLC,Miller Lite,beer,355,400,2.12,848.00,2025-09-05
+INV-2025-055,Beer Distributors LLC,Corona,beer,355,300,2.45,735.00,2025-09-05
+INV-2025-056,Beer Distributors LLC,Heineken,beer,355,250,2.78,695.00,2025-09-05
+INV-2025-057,Beer Distributors LLC,Stella Artois,beer,355,200,2.95,590.00,2025-09-05
+INV-2025-058,Beer Distributors LLC,Blue Moon,beer,355,180,2.68,484.40,2025-09-05
+INV-2025-059,Beer Distributors LLC,Sam Adams,beer,355,160,3.20,512.00,2025-09-05
+INV-2025-060,Beer Distributors LLC,Guinness,beer,355,140,3.45,483.00,2025-09-05
+INV-2025-061,Craft Beer Co,IPA Selection,beer,355,200,3.80,760.00,2025-09-05
+INV-2025-062,Craft Beer Co,Pale Ale,beer,355,180,3.65,657.00,2025-09-05
+INV-2025-063,Craft Beer Co,Wheat Beer,beer,355,160,3.55,568.00,2025-09-05
+INV-2025-064,Craft Beer Co,Stout,beer,355,120,4.20,504.00,2025-09-05
+INV-2025-065,Craft Beer Co,Lager,beer,355,220,3.25,715.00,2025-09-05
+INV-2025-066,Craft Beer Co,Porter,beer,355,100,4.50,450.00,2025-09-05
+INV-2025-067,Craft Beer Co,Pilsner,beer,355,150,3.40,510.00,2025-09-05
+INV-2025-068,Craft Beer Co,Amber Ale,beer,355,130,3.75,487.50,2025-09-05
+INV-2025-069,Craft Beer Co,Seasonal Ale,beer,355,90,4.10,369.00,2025-09-05
+INV-2025-070,Craft Beer Co,Double IPA,beer,355,80,4.85,388.00,2025-09-05
+INV-2025-071,Premium Spirits Wholesale,Johnnie Walker Black,whiskey,750,100,58.90,5890.00,2025-09-05
+INV-2025-072,Premium Spirits Wholesale,Johnnie Walker Blue,whiskey,750,30,165.40,4962.00,2025-09-05
+INV-2025-073,Premium Spirits Wholesale,Macallan 12,whiskey,750,50,78.60,3930.00,2025-09-05
+INV-2025-074,Premium Spirits Wholesale,Glenfiddich 12,whiskey,750,80,52.30,4184.00,2025-09-05
+INV-2025-075,Premium Spirits Wholesale,Glenlivet 12,whiskey,750,70,48.90,3423.00,2025-09-05
+INV-2025-076,Premium Spirits Wholesale,Lagavulin 16,whiskey,750,40,89.70,3588.00,2025-09-05
+INV-2025-077,Premium Spirits Wholesale,Ardbeg 10,whiskey,750,45,62.80,2826.00,2025-09-05
+INV-2025-078,Premium Spirits Wholesale,Oban 14,whiskey,750,35,72.40,2534.00,2025-09-05
+INV-2025-079,Premium Spirits Wholesale,Talisker 10,whiskey,750,55,58.20,3201.00,2025-09-05
+INV-2025-080,Premium Spirits Wholesale,Highland Park 12,whiskey,750,60,54.70,3282.00,2025-09-05
+INV-2025-081,Premium Spirits Wholesale,Chivas Regal 12,whiskey,750,90,38.40,3456.00,2025-09-05
+INV-2025-082,Premium Spirits Wholesale,Dewar's 12,whiskey,750,110,32.80,3608.00,2025-09-05
+INV-2025-083,Premium Spirits Wholesale,Famous Grouse,whiskey,750,150,24.60,3690.00,2025-09-05
+INV-2025-084,Premium Spirits Wholesale,Grants,whiskey,750,120,21.40,2568.00,2025-09-05
+INV-2025-085,Premium Spirits Wholesale,Teachers,whiskey,750,100,19.80,1980.00,2025-09-05
+INV-2025-086,Fine Wine Distributors,Chateau Margaux,wine,750,12,420.50,5046.00,2025-09-05
+INV-2025-087,Fine Wine Distributors,Chateau Lafite,wine,750,8,685.90,5487.20,2025-09-05
+INV-2025-088,Fine Wine Distributors,Chateau Latour,wine,750,10,598.70,5987.00,2025-09-05
+INV-2025-089,Fine Wine Distributors,Screaming Eagle,wine,750,6,1240.80,7444.80,2025-09-05
+INV-2025-090,Fine Wine Distributors,Harlan Estate,wine,750,15,385.60,5784.00,2025-09-05
+INV-2025-091,Fine Wine Distributors,Domaine de la Romanee,wine,750,5,1680.90,8404.50,2025-09-05
+INV-2025-092,Fine Wine Distributors,Burgundy Grand Cru,wine,750,25,245.80,6145.00,2025-09-05
+INV-2025-093,Fine Wine Distributors,Barolo Brunate,wine,750,40,89.60,3584.00,2025-09-05
+INV-2025-094,Fine Wine Distributors,Chianti Classico,wine,750,80,32.40,2592.00,2025-09-05
+INV-2025-095,Fine Wine Distributors,Rioja Reserva,wine,750,90,28.70,2583.00,2025-09-05
+INV-2025-096,Fine Wine Distributors,Napa Valley Blend,wine,750,120,45.20,5424.00,2025-09-05
+INV-2025-097,Fine Wine Distributors,Sonoma Pinot Noir,wine,750,100,38.90,3890.00,2025-09-05
+INV-2025-098,Fine Wine Distributors,Oregon Pinot Noir,wine,750,85,42.60,3621.00,2025-09-05
+INV-2025-099,Fine Wine Distributors,Washington Merlot,wine,750,110,29.80,3278.00,2025-09-05
+INV-2025-100,Fine Wine Distributors,Australian Shiraz,wine,750,95,34.50,3277.50,2025-09-05
+INV-2025-101,Tropical Spirits Inc,Diplomatico Reserva,rum,750,60,58.90,3534.00,2025-09-05
+INV-2025-102,Tropical Spirits Inc,Zacapa 23,rum,750,40,89.70,3588.00,2025-09-05
+INV-2025-103,Tropical Spirits Inc,El Dorado 15,rum,750,50,72.40,3620.00,2025-09-05
+INV-2025-104,Tropical Spirits Inc,Havana Club 7,rum,750,80,35.60,2848.00,2025-09-05
+INV-2025-105,Tropical Spirits Inc,Ron Zacapa XO,rum,750,25,165.80,4145.00,2025-09-05
+INV-2025-106,Tropical Spirits Inc,Flor de Cana 12,rum,750,70,42.80,2996.00,2025-09-05
+INV-2025-107,Tropical Spirits Inc,Barbancourt 8,rum,750,65,38.90,2528.50,2025-09-05
+INV-2025-108,Tropical Spirits Inc,Clement VSOP,rum,750,45,48.60,2187.00,2025-09-05
+INV-2025-109,Tropical Spirits Inc,Rhum JM VSOP,rum,750,55,52.30,2876.50,2025-09-05
+INV-2025-110,Tropical Spirits Inc,Chairman's Reserve,rum,750,85,31.20,2652.00,2025-09-05
+INV-2025-111,Tequila Imports Ltd,Patron Silver,tequila,750,100,48.90,4890.00,2025-09-05
+INV-2025-112,Tequila Imports Ltd,Patron Reposado,tequila,750,80,56.80,4544.00,2025-09-05
+INV-2025-113,Tequila Imports Ltd,Don Julio Blanco,tequila,750,90,52.30,4707.00,2025-09-05
+INV-2025-114,Tequila Imports Ltd,Don Julio Anejo,tequila,750,60,78.60,4716.00,2025-09-05
+INV-2025-115,Tequila Imports Ltd,Casa Dragones,tequila,750,40,98.70,3948.00,2025-09-05
+INV-2025-116,Tequila Imports Ltd,Clase Azul Reposado,tequila,750,30,125.40,3762.00,2025-09-05
+INV-2025-117,Tequila Imports Ltd,Herradura Silver,tequila,750,110,38.90,4279.00,2025-09-05
+INV-2025-118,Tequila Imports Ltd,Herradura Reposado,tequila,750,85,45.60,3876.00,2025-09-05
+INV-2025-119,Tequila Imports Ltd,Jose Cuervo Gold,tequila,750,150,28.70,4305.00,2025-09-05
+INV-2025-120,Tequila Imports Ltd,Sauza Blue,tequila,750,120,24.60,2952.00,2025-09-05
+INV-2025-121,Tequila Imports Ltd,Espolon Blanco,tequila,750,140,32.40,4536.00,2025-09-05
+INV-2025-122,Tequila Imports Ltd,Milagro Silver,tequila,750,95,35.80,3401.00,2025-09-05
+INV-2025-123,Tequila Imports Ltd,El Jimador Blanco,tequila,750,160,26.50,4240.00,2025-09-05
+INV-2025-124,Tequila Imports Ltd,Cazadores Blanco,tequila,750,125,29.80,3725.00,2025-09-05
+INV-2025-125,Tequila Imports Ltd,Hornitos Plata,tequila,750,130,31.20,4056.00,2025-09-05
+INV-2025-126,Brandy & Cognac Co,Hennessy VS,cognac,750,80,68.90,5512.00,2025-09-05
+INV-2025-127,Brandy & Cognac Co,Hennessy VSOP,cognac,750,50,98.70,4935.00,2025-09-05
+INV-2025-128,Brandy & Cognac Co,Hennessy XO,cognac,750,25,245.80,6145.00,2025-09-05
+INV-2025-129,Brandy & Cognac Co,Remy Martin VS,cognac,750,70,58.90,4123.00,2025-09-05
+INV-2025-130,Brandy & Cognac Co,Remy Martin VSOP,cognac,750,45,89.60,4032.00,2025-09-05
+INV-2025-131,Brandy & Cognac Co,Remy Martin XO,cognac,750,20,285.70,5714.00,2025-09-05
+INV-2025-132,Brandy & Cognac Co,Martell VS,cognac,750,85,52.30,4445.50,2025-09-05
+INV-2025-133,Brandy & Cognac Co,Martell VSOP,cognac,750,60,78.60,4716.00,2025-09-05
+INV-2025-134,Brandy & Cognac Co,Courvoisier VS,cognac,750,95,48.90,4645.50,2025-09-05
+INV-2025-135,Brandy & Cognac Co,Courvoisier VSOP,cognac,750,55,72.40,3982.00,2025-09-05
+INV-2025-136,Liqueur Specialists,Grand Marnier,liqueur,750,60,42.80,2568.00,2025-09-05
+INV-2025-137,Liqueur Specialists,Cointreau,liqueur,750,80,38.90,3112.00,2025-09-05
+INV-2025-138,Liqueur Specialists,Amaretto di Saronno,liqueur,750,100,28.70,2870.00,2025-09-05
+INV-2025-139,Liqueur Specialists,Kahlua,liqueur,750,120,24.60,2952.00,2025-09-05
+INV-2025-140,Liqueur Specialists,Baileys Irish Cream,liqueur,750,150,26.80,4020.00,2025-09-05
+INV-2025-141,Liqueur Specialists,Sambuca,liqueur,750,70,32.40,2268.00,2025-09-05
+INV-2025-142,Liqueur Specialists,Frangelico,liqueur,750,85,35.60,3026.00,2025-09-05
+INV-2025-143,Liqueur Specialists,Drambuie,liqueur,750,90,39.80,3582.00,2025-09-05
+INV-2025-144,Liqueur Specialists,Jagermeister,liqueur,750,110,31.20,3432.00,2025-09-05
+INV-2025-145,Liqueur Specialists,Chambord,liqueur,750,65,45.60,2964.00,2025-09-05
+INV-2025-146,Beer Distributors LLC,Modelo Especial,beer,355,280,2.65,742.00,2025-09-05
+INV-2025-147,Beer Distributors LLC,Dos Equis,beer,355,220,2.58,567.60,2025-09-05
+INV-2025-148,Beer Distributors LLC,Tecate,beer,355,200,2.35,470.00,2025-09-05
+INV-2025-149,Beer Distributors LLC,Pacifico,beer,355,180,2.78,500.40,2025-09-05
+INV-2025-150,Beer Distributors LLC,Negra Modelo,beer,355,160,2.95,472.00,2025-09-05
+INV-2025-151,Beer Distributors LLC,Newcastle,beer,355,140,3.20,448.00,2025-09-05
+INV-2025-152,Beer Distributors LLC,Peroni,beer,355,120,3.45,414.00,2025-09-05
+INV-2025-153,Beer Distributors LLC,Amstel Light,beer,355,150,2.95,442.50,2025-09-05
+INV-2025-154,Beer Distributors LLC,Beck's,beer,355,130,3.10,403.00,2025-09-05
+INV-2025-155,Beer Distributors LLC,Carlsberg,beer,355,110,2.85,313.50,2025-09-05
+INV-2025-156,Wine Specialty Co,Riesling,wine,750,120,22.40,2688.00,2025-09-05
+INV-2025-157,Wine Specialty Co,Sauvignon Blanc,wine,750,140,24.60,3444.00,2025-09-05
+INV-2025-158,Wine Specialty Co,Moscato,wine,750,100,18.90,1890.00,2025-09-05
+INV-2025-159,Wine Specialty Co,Prosecco,wine,750,180,26.80,4824.00,2025-09-05
+INV-2025-160,Wine Specialty Co,Champagne Brut,wine,750,60,52.30,3138.00,2025-09-05
+INV-2025-161,Wine Specialty Co,Rose,wine,750,150,21.40,3210.00,2025-09-05
+INV-2025-162,Wine Specialty Co,Lambrusco,wine,750,90,19.80,1782.00,2025-09-05
+INV-2025-163,Wine Specialty Co,Port Wine,wine,750,70,42.80,2996.00,2025-09-05
+INV-2025-164,Wine Specialty Co,Sherry,wine,750,80,35.60,2848.00,2025-09-05
+INV-2025-165,Wine Specialty Co,Madeira,wine,750,50,48.90,2445.00,2025-09-05
+INV-2025-166,Premium Spirits Wholesale,Beluga Vodka,vodka,750,40,89.70,3588.00,2025-09-05
+INV-2025-167,Premium Spirits Wholesale,Crystal Head,vodka,750,60,58.90,3534.00,2025-09-05
+INV-2025-168,Premium Spirits Wholesale,Chopin Vodka,vodka,750,70,52.30,3661.00,2025-09-05
+INV-2025-169,Premium Spirits Wholesale,Zubrowka,vodka,750,85,38.90,3306.50,2025-09-05
+INV-2025-170,Premium Spirits Wholesale,Luksusowa,vodka,750,100,24.60,2460.00,2025-09-05
+INV-2025-171,Premium Spirits Wholesale,Zyr Vodka,vodka,750,55,45.60,2508.00,2025-09-05
+INV-2025-172,Premium Spirits Wholesale,Finlandia,vodka,750,120,28.70,3444.00,2025-09-05
+INV-2025-173,Premium Spirits Wholesale,Reyka,vodka,750,90,35.80,3222.00,2025-09-05
+INV-2025-174,Premium Spirits Wholesale,Effen Vodka,vodka,750,110,32.40,3564.00,2025-09-05
+INV-2025-175,Premium Spirits Wholesale,Van Gogh Vodka,vodka,750,95,29.80,2831.00,2025-09-05
+INV-2025-176,Gin & Spirits Co,Nolet's Gin,gin,750,30,78.60,2358.00,2025-09-05
+INV-2025-177,Gin & Spirits Co,St George Terroir,gin,750,40,52.30,2092.00,2025-09-05
+INV-2025-178,Gin & Spirits Co,The Botanist,gin,750,50,42.80,2140.00,2025-09-05
+INV-2025-179,Gin & Spirits Co,Roku Gin,gin,750,80,38.90,3112.00,2025-09-05
+INV-2025-180,Gin & Spirits Co,Nikka Coffey Gin,gin,750,60,48.90,2934.00,2025-09-05
+INV-2025-181,Gin & Spirits Co,Citadelle,gin,750,90,35.60,3204.00,2025-09-05
+INV-2025-182,Gin & Spirits Co,Martin Miller's,gin,750,70,39.80,2786.00,2025-09-05
+INV-2025-183,Gin & Spirits Co,Oxley,gin,750,45,58.90,2650.50,2025-09-05
+INV-2025-184,Gin & Spirits Co,Sipsmith,gin,750,85,41.70,3544.50,2025-09-05
+INV-2025-185,Gin & Spirits Co,Death's Door,gin,750,95,33.50,3182.50,2025-09-05
+INV-2025-186,Aperitif & Digestif Co,Aperol,aperitif,750,120,22.40,2688.00,2025-09-05
+INV-2025-187,Aperitif & Digestif Co,Campari,aperitif,750,100,28.70,2870.00,2025-09-05
+INV-2025-188,Aperitif & Digestif Co,Cynar,aperitif,750,80,32.40,2592.00,2025-09-05
+INV-2025-189,Aperitif & Digestif Co,Fernet Branca,digestif,750,90,35.60,3204.00,2025-09-05
+INV-2025-190,Aperitif & Digestif Co,Averna,digestif,750,110,29.80,3278.00,2025-09-05
+INV-2025-191,Aperitif & Digestif Co,Montenegro,digestif,750,70,38.90,2723.00,2025-09-05
+INV-2025-192,Aperitif & Digestif Co,Benedictine,digestif,750,60,42.80,2568.00,2025-09-05
+INV-2025-193,Aperitif & Digestif Co,Chartreuse Green,digestif,750,50,52.30,2615.00,2025-09-05
+INV-2025-194,Aperitif & Digestif Co,Chartreuse Yellow,digestif,750,55,48.90,2689.50,2025-09-05
+INV-2025-195,Aperitif & Digestif Co,Suze,aperitif,750,85,26.80,2278.00,2025-09-05
+INV-2025-196,Sake & Asian Spirits,Junmai Sake,sake,720,100,24.60,2460.00,2025-09-05
+INV-2025-197,Sake & Asian Spirits,Daiginjo Sake,sake,720,60,48.90,2934.00,2025-09-05
+INV-2025-198,Sake & Asian Spirits,Nigori Sake,sake,720,80,32.40,2592.00,2025-09-05
+INV-2025-199,Sake & Asian Spirits,Plum Wine,wine,750,90,28.70,2583.00,2025-09-05
+INV-2025-200,Sake & Asian Spirits,Soju,soju,750,120,18.90,2268.00,2025-09-05
+INV-2025-201,Energy & Mixers Co,Red Bull,mixer,250,1000,1.85,1850.00,2025-09-05
+INV-2025-202,Energy & Mixers Co,Monster Energy,mixer,473,800,2.20,1760.00,2025-09-05
+INV-2025-203,Energy & Mixers Co,Rockstar,mixer,473,600,2.15,1290.00,2025-09-05
+INV-2025-204,Energy & Mixers Co,Tonic Water,mixer,200,2000,0.85,1700.00,2025-09-05
+INV-2025-205,Energy & Mixers Co,Club Soda,mixer,200,1800,0.75,1350.00,2025-09-05
+INV-2025-206,Energy & Mixers Co,Ginger Beer,mixer,200,1500,1.20,1800.00,2025-09-05
+INV-2025-207,Energy & Mixers Co,Grenadine,mixer,375,400,3.80,1520.00,2025-09-05
+INV-2025-208,Energy & Mixers Co,Simple Syrup,mixer,375,350,2.90,1015.00,2025-09-05
+INV-2025-209,Energy & Mixers Co,Lime Juice,mixer,250,600,2.40,1440.00,2025-09-05
+INV-2025-210,Energy & Mixers Co,Lemon Juice,mixer,250,550,2.35,1292.50,2025-09-05
+INV-2025-211,Premium Spirits Wholesale,Macallan 18,whiskey,750,20,245.80,4916.00,2025-09-05
+INV-2025-212,Premium Spirits Wholesale,Macallan 25,whiskey,750,10,685.90,6859.00,2025-09-05
+INV-2025-213,Premium Spirits Wholesale,Blue Label Ghost,whiskey,750,15,420.50,6307.50,2025-09-05
+INV-2025-214,Premium Spirits Wholesale,Hibiki 17,whiskey,750,12,985.60,11827.20,2025-09-05
+INV-2025-215,Premium Spirits Wholesale,Yamazaki 18,whiskey,750,8,1240.80,9926.40,2025-09-05
+INV-2025-216,Premium Spirits Wholesale,Hakushu 18,whiskey,750,6,1085.70,6514.20,2025-09-05
+INV-2025-217,Premium Spirits Wholesale,Nikka Taketsuru 17,whiskey,750,25,198.90,4972.50,2025-09-05
+INV-2025-218,Premium Spirits Wholesale,Nikka Yoichi 15,whiskey,750,18,285.70,5142.60,2025-09-05
+INV-2025-219,Premium Spirits Wholesale,Karuizawa 1980,whiskey,750,5,2485.90,12429.50,2025-09-05
+INV-2025-220,Premium Spirits Wholesale,Hanyu Ichiros Malt,whiskey,750,4,3240.80,12963.20,2025-09-05
+INV-2025-221,Craft Distillery Co,Small Batch Bourbon,whiskey,750,60,58.90,3534.00,2025-09-05
+INV-2025-222,Craft Distillery Co,Rye Whiskey,whiskey,750,50,68.70,3435.00,2025-09-05
+INV-2025-223,Craft Distillery Co,Single Malt,whiskey,750,40,89.60,3584.00,2025-09-05
+INV-2025-224,Craft Distillery Co,Barrel Proof,whiskey,750,35,98.70,3454.50,2025-09-05
+INV-2025-225,Craft Distillery Co,Wheated Bourbon,whiskey,750,45,72.40,3258.00,2025-09-05
+INV-2025-226,Craft Distillery Co,Corn Whiskey,whiskey,750,55,52.30,2876.50,2025-09-05
+INV-2025-227,Craft Distillery Co,White Dog,whiskey,750,65,38.90,2528.50,2025-09-05
+INV-2025-228,Craft Distillery Co,Moonshine,whiskey,750,75,42.80,3210.00,2025-09-05
+INV-2025-229,Craft Distillery Co,Apple Brandy,brandy,750,30,78.60,2358.00,2025-09-05
+INV-2025-230,Craft Distillery Co,Peach Brandy,brandy,750,25,82.50,2062.50,2025-09-05
+INV-2025-231,International Beer Co,Asahi,beer,355,300,2.95,885.00,2025-09-05
+INV-2025-232,International Beer Co,Sapporo,beer,355,280,3.10,868.00,2025-09-05
+INV-2025-233,International Beer Co,Kirin,beer,355,250,2.85,712.50,2025-09-05
+INV-2025-234,International Beer Co,Tsingtao,beer,355,200,2.65,530.00,2025-09-05
+INV-2025-235,International Beer Co,Tiger,beer,355,180,2.78,500.40,2025-09-05
+INV-2025-236,International Beer Co,Kingfisher,beer,355,160,2.55,408.00,2025-09-05
+INV-2025-237,International Beer Co,Efes,beer,355,140,2.68,375.20,2025-09-05
+INV-2025-238,International Beer Co,Moretti,beer,355,120,3.25,390.00,2025-09-05
+INV-2025-239,International Beer Co,Grolsch,beer,355,150,3.45,517.50,2025-09-05
+INV-2025-240,International Beer Co,Leffe,beer,355,100,3.85,385.00,2025-09-05
+INV-2025-241,Artisan Vodka Co,Potato Vodka,vodka,750,80,45.60,3648.00,2025-09-05
+INV-2025-242,Artisan Vodka Co,Wheat Vodka,vodka,750,90,42.80,3852.00,2025-09-05
+INV-2025-243,Artisan Vodka Co,Rye Vodka,vodka,750,70,48.90,3423.00,2025-09-05
+INV-2025-244,Artisan Vodka Co,Corn Vodka,vodka,750,100,38.90,3890.00,2025-09-05
+INV-2025-245,Artisan Vodka Co,Quinoa Vodka,vodka,750,60,58.90,3534.00,2025-09-05
+INV-2025-246,Artisan Vodka Co,Hemp Vodka,vodka,750,50,68.70,3435.00,2025-09-05
+INV-2025-247,Artisan Vodka Co,Organic Vodka,vodka,750,110,35.60,3916.00,2025-09-05
+INV-2025-248,Artisan Vodka Co,Gluten Free Vodka,vodka,750,95,39.80,3781.00,2025-09-05
+INV-2025-249,Artisan Vodka Co,Flavored Vodka Mix,vodka,750,120,32.40,3888.00,2025-09-05
+INV-2025-250,Artisan Vodka Co,Barrel Aged Vodka,vodka,750,40,78.60,3144.00,2025-09-05
+INV-2025-251,Rum Specialty Co,Agricole Rhum,rum,750,60,52.30,3138.00,2025-09-05
+INV-2025-252,Rum Specialty Co,Cachaca,rum,750,80,38.90,3112.00,2025-09-05
+INV-2025-253,Rum Specialty Co,Overproof Rum,rum,750,50,68.70,3435.00,2025-09-05
+INV-2025-254,Rum Specialty Co,Navy Strength,rum,750,70,58.90,4123.00,2025-09-05
+INV-2025-255,Rum Specialty Co,Spiced Rum,rum,750,100,42.80,4280.00,2025-09-05
+INV-2025-256,Rum Specialty Co,Coconut Rum,rum,750,120,35.60,4272.00,2025-09-05
+INV-2025-257,Rum Specialty Co,Banana Rum,rum,750,90,39.80,3582.00,2025-09-05
+INV-2025-258,Rum Specialty Co,Vanilla Rum,rum,750,110,41.70,4587.00,2025-09-05
+INV-2025-259,Rum Specialty Co,Coffee Rum,rum,750,85,45.60,3876.00,2025-09-05
+INV-2025-260,Rum Specialty Co,Honey Rum,rum,750,95,43.90,4170.50,2025-09-05
+INV-2025-261,Mediterranean Wine Co,Sangiovese,wine,750,120,28.70,3444.00,2025-09-05
+INV-2025-262,Mediterranean Wine Co,Tempranillo,wine,750,100,32.40,3240.00,2025-09-05
+INV-2025-263,Mediterranean Wine Co,Garnacha,wine,750,90,29.80,2682.00,2025-09-05
+INV-2025-264,Mediterranean Wine Co,Montepulciano,wine,750,110,26.50,2915.00,2025-09-05
+INV-2025-265,Mediterranean Wine Co,Nero d'Avola,wine,750,80,35.60,2848.00,2025-09-05
+INV-2025-266,Mediterranean Wine Co,Primitivo,wine,750,70,38.90,2723.00,2025-09-05
+INV-2025-267,Mediterranean Wine Co,Aglianico,wine,750,60,42.80,2568.00,2025-09-05
+INV-2025-268,Mediterranean Wine Co,Corvina,wine,750,85,33.50,2847.50,2025-09-05
+INV-2025-269,Mediterranean Wine Co,Rondinella,wine,750,95,31.20,2964.00,2025-09-05
+INV-2025-270,Mediterranean Wine Co,Molinara,wine,750,75,36.80,2760.00,2025-09-05
+INV-2025-271,Gin Artisan Co,London Dry Gin,gin,750,100,38.90,3890.00,2025-09-05
+INV-2025-272,Gin Artisan Co,Old Tom Gin,gin,750,80,45.60,3648.00,2025-09-05
+INV-2025-273,Gin Artisan Co,Navy Strength Gin,gin,750,60,58.90,3534.00,2025-09-05
+INV-2025-274,Gin Artisan Co,Barrel Aged Gin,gin,750,50,68.70,3435.00,2025-09-05
+INV-2025-275,Gin Artisan Co,Pink Gin,gin,750,90,42.80,3852.00,2025-09-05
+INV-2025-276,Gin Artisan Co,Sloe Gin,gin,750,70,48.90,3423.00,2025-09-05
+INV-2025-277,Gin Artisan Co,Elderflower Gin,gin,750,85,41.70,3544.50,2025-09-05
+INV-2025-278,Gin Artisan Co,Cucumber Gin,gin,750,95,39.80,3781.00,2025-09-05
+INV-2025-279,Gin Artisan Co,Citrus Gin,gin,750,110,36.80,4048.00,2025-09-05
+INV-2025-280,Gin Artisan Co,Herbal Gin,gin,750,75,44.60,3345.00,2025-09-05
+INV-2025-281,Specialty Imports,Absinthe,spirit,750,40,89.60,3584.00,2025-09-05
+INV-2025-282,Specialty Imports,Mezcal,spirit,750,60,58.90,3534.00,2025-09-05
+INV-2025-283,Specialty Imports,Pisco,spirit,750,50,52.30,2615.00,2025-09-05
+INV-2025-284,Specialty Imports,Grappa,spirit,750,70,45.60,3192.00,2025-09-05
+INV-2025-285,Specialty Imports,Ouzo,spirit,750,80,38.90,3112.00,2025-09-05
+INV-2025-286,Specialty Imports,Raki,spirit,750,90,35.60,3204.00,2025-09-05
+INV-2025-287,Specialty Imports,Arak,spirit,750,65,42.80,2782.00,2025-09-05
+INV-2025-288,Specialty Imports,Palinka,spirit,750,55,48.90,2689.50,2025-09-05
+INV-2025-289,Specialty Imports,Slivovitz,spirit,750,75,41.70,3127.50,2025-09-05
+INV-2025-290,Specialty Imports,Aquavit,spirit,750,85,39.80,3383.00,2025-09-05
+INV-2025-291,Cider & Mead Co,Apple Cider,cider,750,150,8.90,1335.00,2025-09-05
+INV-2025-292,Cider & Mead Co,Pear Cider,cider,750,120,9.60,1152.00,2025-09-05
+INV-2025-293,Cider & Mead Co,Cherry Cider,cider,750,100,10.80,1080.00,2025-09-05
+INV-2025-294,Cider & Mead Co,Honey Mead,mead,750,80,18.90,1512.00,2025-09-05
+INV-2025-295,Cider & Mead Co,Fruit Mead,mead,750,60,22.40,1344.00,2025-09-05
+INV-2025-296,Cider & Mead Co,Spiced Mead,mead,750,50,26.80,1340.00,2025-09-05
+INV-2025-297,Cider & Mead Co,Traditional Mead,mead,750,70,24.60,1722.00,2025-09-05
+INV-2025-298,Cider & Mead Co,Dry Mead,mead,750,90,21.40,1926.00,2025-09-05
+INV-2025-299,Cider & Mead Co,Sweet Mead,mead,750,85,23.50,1997.50,2025-09-05
+INV-2025-300,Cider & Mead Co,Sparkling Mead,mead,750,65,28.70,1865.50,2025-09-05
+INV-2025-301,Premium Beer Imports,Belgian Tripel,beer,750,80,12.50,1000.00,2025-09-05
+INV-2025-302,Premium Beer Imports,Belgian Dubbel,beer,750,90,11.80,1062.00,2025-09-05
+INV-2025-303,Premium Beer Imports,Saison,beer,750,70,13.20,924.00,2025-09-05
+INV-2025-304,Premium Beer Imports,Lambic,beer,750,50,18.90,945.00,2025-09-05
+INV-2025-305,Premium Beer Imports,Gueuze,beer,750,40,22.40,896.00,2025-09-05
+INV-2025-306,Premium Beer Imports,Kriek,beer,750,60,16.80,1008.00,2025-09-05
+INV-2025-307,Premium Beer Imports,Witbier,beer,500,100,8.90,890.00,2025-09-05
+INV-2025-308,Premium Beer Imports,Quadrupel,beer,750,35,28.70,1004.50,2025-09-05
+INV-2025-309,Premium Beer Imports,Golden Ale,beer,500,120,7.60,912.00,2025-09-05
+INV-2025-310,Premium Beer Imports,Abbey Ale,beer,750,55,15.40,847.00,2025-09-05
+INV-2025-311,Soda & Mixer Depot,Coca Cola,mixer,355,2000,1.20,2400.00,2025-09-05
+INV-2025-312,Soda & Mixer Depot,Pepsi Cola,mixer,355,1800,1.15,2070.00,2025-09-05
+INV-2025-313,Soda & Mixer Depot,Sprite,mixer,355,1600,1.18,1888.00,2025-09-05
+INV-2025-314,Soda & Mixer Depot,7UP,mixer,355,1400,1.16,1624.00,2025-09-05
+INV-2025-315,Soda & Mixer Depot,Orange Crush,mixer,355,1200,1.25,1500.00,2025-09-05
+INV-2025-316,Soda & Mixer Depot,Ginger Ale,mixer,355,1000,1.30,1300.00,2025-09-05
+INV-2025-317,Soda & Mixer Depot,Root Beer,mixer,355,800,1.35,1080.00,2025-09-05
+INV-2025-318,Soda & Mixer Depot,Dr Pepper,mixer,355,1500,1.22,1830.00,2025-09-05
+INV-2025-319,Soda & Mixer Depot,Mountain Dew,mixer,355,1300,1.24,1612.00,2025-09-05
+INV-2025-320,Soda & Mixer Depot,Diet Coke,mixer,355,1700,1.20,2040.00,2025-09-05
+INV-2025-321,Vermouth & Fortified,Dry Vermouth,vermouth,750,100,18.90,1890.00,2025-09-05
+INV-2025-322,Vermouth & Fortified,Sweet Vermouth,vermouth,750,120,19.80,2376.00,2025-09-05
+INV-2025-323,Vermouth & Fortified,Bianco Vermouth,vermouth,750,80,21.40,1712.00,2025-09-05
+INV-2025-324,Vermouth & Fortified,Rosso Vermouth,vermouth,750,90,20.60,1854.00,2025-09-05
+INV-2025-325,Vermouth & Fortified,Extra Dry Vermouth,vermouth,750,110,17.80,1958.00,2025-09-05
+INV-2025-326,Vermouth & Fortified,Aperitivo,aperitif,750,70,24.60,1722.00,2025-09-05
+INV-2025-327,Vermouth & Fortified,Amaro,digestif,750,60,32.40,1944.00,2025-09-05
+INV-2025-328,Vermouth & Fortified,Bitters,bitters,100,200,8.90,1780.00,2025-09-05
+INV-2025-329,Vermouth & Fortified,Angostura,bitters,200,150,12.50,1875.00,2025-09-05
+INV-2025-330,Vermouth & Fortified,Orange Bitters,bitters,100,180,9.60,1728.00,2025-09-05
+INV-2025-331,Organic Spirits Co,Organic Vodka,vodka,750,80,45.60,3648.00,2025-09-05
+INV-2025-332,Organic Spirits Co,Organic Gin,gin,750,70,48.90,3423.00,2025-09-05
+INV-2025-333,Organic Spirits Co,Organic Rum,rum,750,60,52.30,3138.00,2025-09-05
+INV-2025-334,Organic Spirits Co,Organic Whiskey,whiskey,750,50,68.70,3435.00,2025-09-05
+INV-2025-335,Organic Spirits Co,Organic Tequila,tequila,750,90,58.90,5301.00,2025-09-05
+INV-2025-336,Organic Spirits Co,Organic Brandy,brandy,750,40,78.60,3144.00,2025-09-05
+INV-2025-337,Organic Spirits Co,Organic Liqueur,liqueur,750,85,42.80,3638.00,2025-09-05
+INV-2025-338,Organic Spirits Co,Organic Absinthe,spirit,750,30,89.60,2688.00,2025-09-05
+INV-2025-339,Organic Spirits Co,Organic Mezcal,spirit,750,65,68.70,4465.50,2025-09-05
+INV-2025-340,Organic Spirits Co,Organic Grappa,spirit,750,55,58.90,3239.50,2025-09-05
+INV-2025-341,Wine Cellar Selections,Vintage Bordeaux,wine,750,30,165.80,4974.00,2025-09-05
+INV-2025-342,Wine Cellar Selections,Vintage Burgundy,wine,750,25,198.90,4972.50,2025-09-05
+INV-2025-343,Wine Cellar Selections,Vintage Champagne,wine,750,40,125.40,5016.00,2025-09-05
+INV-2025-344,Wine Cellar Selections,Vintage Port,wine,750,50,89.60,4480.00,2025-09-05
+INV-2025-345,Wine Cellar Selections,Vintage Madeira,wine,750,35,98.70,3454.50,2025-09-05
+INV-2025-346,Wine Cellar Selections,Vintage Sherry,wine,750,45,72.40,3258.00,2025-09-05
+INV-2025-347,Wine Cellar Selections,Ice Wine,wine,375,60,68.70,4122.00,2025-09-05
+INV-2025-348,Wine Cellar Selections,Dessert Wine,wine,500,80,42.80,3424.00,2025-09-05
+INV-2025-349,Wine Cellar Selections,Late Harvest,wine,500,70,52.30,3661.00,2025-09-05
+INV-2025-350,Wine Cellar Selections,Noble Rot Wine,wine,375,40,98.70,3948.00,2025-09-05
+INV-2025-351,Local Craft Brewery,Local IPA,beer,473,200,4.20,840.00,2025-09-05
+INV-2025-352,Local Craft Brewery,Local Lager,beer,473,250,3.80,950.00,2025-09-05
+INV-2025-353,Local Craft Brewery,Local Stout,beer,473,150,4.50,675.00,2025-09-05
+INV-2025-354,Local Craft Brewery,Local Wheat,beer,473,180,4.10,738.00,2025-09-05
+INV-2025-355,Local Craft Brewery,Local Porter,beer,473,120,4.70,564.00,2025-09-05
+INV-2025-356,Local Craft Brewery,Seasonal Ale,beer,473,100,4.95,495.00,2025-09-05
+INV-2025-357,Local Craft Brewery,Barrel Aged,beer,750,60,12.50,750.00,2025-09-05
+INV-2025-358,Local Craft Brewery,Sour Ale,beer,473,80,5.20,416.00,2025-09-05
+INV-2025-359,Local Craft Brewery,Hazy IPA,beer,473,140,4.60,644.00,2025-09-05
+INV-2025-360,Local Craft Brewery,Session IPA,beer,473,160,3.95,632.00,2025-09-05
+INV-2025-361,Regional Distillery,Single Barrel,whiskey,750,40,125.40,5016.00,2025-09-05
+INV-2025-362,Regional Distillery,Cask Strength,whiskey,750,30,165.80,4974.00,2025-09-05
+INV-2025-363,Regional Distillery,Wheat Whiskey,whiskey,750,50,89.60,4480.00,2025-09-05
+INV-2025-364,Regional Distillery,Corn Whiskey,whiskey,750,60,78.60,4716.00,2025-09-05
+INV-2025-365,Regional Distillery,Malt Whiskey,whiskey,750,45,98.70,4441.50,2025-09-05
+INV-2025-366,Regional Distillery,Rye Whiskey,whiskey,750,55,108.90,5989.50,2025-09-05
+INV-2025-367,Regional Distillery,Bourbon,whiskey,750,70,68.70,4809.00,2025-09-05
+INV-2025-368,Regional Distillery,Tennessee Whiskey,whiskey,750,65,72.40,4706.00,2025-09-05
+INV-2025-369,Regional Distillery,Bottled in Bond,whiskey,750,35,135.60,4746.00,2025-09-05
+INV-2025-370,Regional Distillery,Limited Release,whiskey,750,25,245.80,6145.00,2025-09-05
+INV-2025-371,Sparkling Wine Co,Prosecco DOCG,wine,750,120,18.90,2268.00,2025-09-05
+INV-2025-372,Sparkling Wine Co,Champagne Brut,wine,750,80,52.30,4184.00,2025-09-05
+INV-2025-373,Sparkling Wine Co,Champagne Rose,wine,750,60,68.70,4122.00,2025-09-05
+INV-2025-374,Sparkling Wine Co,Cava,wine,750,100,24.60,2460.00,2025-09-05
+INV-2025-375,Sparkling Wine Co,Cremant,wine,750,90,32.40,2916.00,2025-09-05
+INV-2025-376,Sparkling Wine Co,Franciacorta,wine,750,70,42.80,2996.00,2025-09-05
+INV-2025-377,Sparkling Wine Co,English Sparkling,wine,750,50,58.90,2945.00,2025-09-05
+INV-2025-378,Sparkling Wine Co,American Sparkling,wine,750,110,28.70,3157.00,2025-09-05
+INV-2025-379,Sparkling Wine Co,Moscato d'Asti,wine,750,85,26.80,2278.00,2025-09-05
+INV-2025-380,Sparkling Wine Co,Lambrusco,wine,750,95,21.40,2033.00,2025-09-05
+INV-2025-381,Non-Alcoholic Co,NA Beer,beer,355,500,2.20,1100.00,2025-09-05
+INV-2025-382,Non-Alcoholic Co,NA Wine,wine,750,200,8.90,1780.00,2025-09-05
+INV-2025-383,Non-Alcoholic Co,NA Spirits,spirit,750,150,12.50,1875.00,2025-09-05
+INV-2025-384,Non-Alcoholic Co,NA Cocktail Mix,mixer,1000,300,6.80,2040.00,2025-09-05
+INV-2025-385,Non-Alcoholic Co,Kombucha,beverage,473,400,4.20,1680.00,2025-09-05
+INV-2025-386,Non-Alcoholic Co,Sparkling Water,mixer,355,1000,1.50,1500.00,2025-09-05
+INV-2025-387,Non-Alcoholic Co,Energy Drink,mixer,250,800,2.80,2240.00,2025-09-05
+INV-2025-388,Non-Alcoholic Co,Sports Drink,mixer,500,600,2.40,1440.00,2025-09-05
+INV-2025-389,Non-Alcoholic Co,Fruit Juice,mixer,1000,400,3.20,1280.00,2025-09-05
+INV-2025-390,Non-Alcoholic Co,Coffee,mixer,250,300,3.80,1140.00,2025-09-05
+INV-2025-391,Rare Spirits Auction,Pappy Van Winkle 20,whiskey,750,5,1685.90,8429.50,2025-09-05
+INV-2025-392,Rare Spirits Auction,Pappy Van Winkle 23,whiskey,750,3,2485.70,7457.10,2025-09-05
+INV-2025-393,Rare Spirits Auction,Buffalo Trace Antique,whiskey,750,8,985.60,7884.80,2025-09-05
+INV-2025-394,Rare Spirits Auction,Sazerac 18,whiskey,750,6,1240.80,7444.80,2025-09-05
+INV-2025-395,Rare Spirits Auction,William Larue Weller,whiskey,750,4,1685.90,6743.60,2025-09-05
+INV-2025-396,Rare Spirits Auction,George T Stagg,whiskey,750,7,1485.70,10399.90,2025-09-05
+INV-2025-397,Rare Spirits Auction,Eagle Rare 17,whiskey,750,5,2085.60,10428.00,2025-09-05
+INV-2025-398,Rare Spirits Auction,Michters 25,whiskey,750,2,4285.90,8571.80,2025-09-05
+INV-2025-399,Rare Spirits Auction,Old Rip Van Winkle,whiskey,750,6,1585.40,9512.40,2025-09-05
+INV-2025-400,Rare Spirits Auction,Stitzel-Weller,whiskey,750,4,2285.70,9142.80,2025-09-05
+INV-2025-401,Specialty Tea & Coffee,Irish Coffee,mixer,500,200,8.90,1780.00,2025-09-05
+INV-2025-402,Specialty Tea & Coffee,Coffee Liqueur,liqueur,750,100,32.40,3240.00,2025-09-05
+INV-2025-403,Specialty Tea & Coffee,Tea Liqueur,liqueur,750,80,28.70,2296.00,2025-09-05
+INV-2025-404,Specialty Tea & Coffee,Espresso Vodka,vodka,750,60,45.60,2736.00,2025-09-05
+INV-2025-405,Specialty Tea & Coffee,Chai Rum,rum,750,90,38.90,3501.00,2025-09-05
+INV-2025-406,Specialty Tea & Coffee,Matcha Gin,gin,750,70,52.30,3661.00,2025-09-05
+INV-2025-407,Specialty Tea & Coffee,Cold Brew Whiskey,whiskey,750,50,68.70,3435.00,2025-09-05
+INV-2025-408,Specialty Tea & Coffee,Vanilla Coffee,mixer,1000,150,5.60,840.00,2025-09-05
+INV-2025-409,Specialty Tea & Coffee,Hazelnut Coffee,mixer,1000,130,5.80,754.00,2025-09-05
+INV-2025-410,Specialty Tea & Coffee,Caramel Coffee,mixer,1000,140,5.70,798.00,2025-09-05
+INV-2025-411,Holiday Specials Co,Eggnog Liqueur,liqueur,750,120,24.60,2952.00,2025-09-05
+INV-2025-412,Holiday Specials Co,Pumpkin Spice,liqueur,750,100,26.80,2680.00,2025-09-05
+INV-2025-413,Holiday Specials Co,Cinnamon Whiskey,whiskey,750,80,35.60,2848.00,2025-09-05
+INV-2025-414,Holiday Specials Co,Apple Cider,cider,750,150,12.50,1875.00,2025-09-05
+INV-2025-415,Holiday Specials Co,Mulled Wine,wine,750,90,18.90,1701.00,2025-09-05
+INV-2025-416,Holiday Specials Co,Hot Chocolate,mixer,500,200,4.20,840.00,2025-09-05
+INV-2025-417,Holiday Specials Co,Gingerbread,liqueur,750,70,32.40,2268.00,2025-09-05
+INV-2025-418,Holiday Specials Co,Cranberry Wine,wine,750,110,21.40,2354.00,2025-09-05
+INV-2025-419,Holiday Specials Co,Christmas Punch,mixer,1000,180,6.80,1224.00,2025-09-05
+INV-2025-420,Holiday Specials Co,New Year Champagne,wine,750,85,58.90,5006.50,2025-09-05
+INV-2025-421,Cocktail Essentials,Cocktail Cherries,garnish,375,300,4.20,1260.00,2025-09-05
+INV-2025-422,Cocktail Essentials,Olives,garnish,500,250,3.80,950.00,2025-09-05
+INV-2025-423,Cocktail Essentials,Cocktail Onions,garnish,375,200,4.50,900.00,2025-09-05
+INV-2025-424,Cocktail Essentials,Orange Peel,garnish,200,150,5.60,840.00,2025-09-05
+INV-2025-425,Cocktail Essentials,Mint,garnish,100,400,2.80,1120.00,2025-09-05
+INV-2025-426,Cocktail Essentials,Lime Wedges,garnish,500,180,3.20,576.00,2025-09-05
+INV-2025-427,Cocktail Essentials,Lemon Twist,garnish,200,160,4.10,656.00,2025-09-05
+INV-2025-428,Cocktail Essentials,Celery Salt,spice,250,100,6.80,680.00,2025-09-05
+INV-2025-429,Cocktail Essentials,Rim Sugar,spice,500,120,3.50,420.00,2025-09-05
+INV-2025-430,Cocktail Essentials,Coarse Salt,spice,500,140,2.90,406.00,2025-09-05
+INV-2025-431,Ice & Glassware Co,Premium Ice,ice,bag,500,2.80,1400.00,2025-09-05
+INV-2025-432,Ice & Glassware Co,Craft Ice Spheres,ice,pack,200,8.90,1780.00,2025-09-05
+INV-2025-433,Ice & Glassware Co,Cocktail Glasses,glassware,set,100,18.90,1890.00,2025-09-05
+INV-2025-434,Ice & Glassware Co,Wine Glasses,glassware,set,80,24.60,1968.00,2025-09-05
+INV-2025-435,Ice & Glassware Co,Beer Mugs,glassware,set,120,15.40,1848.00,2025-09-05
+INV-2025-436,Ice & Glassware Co,Shot Glasses,glassware,set,150,12.50,1875.00,2025-09-05
+INV-2025-437,Ice & Glassware Co,Champagne Flutes,glassware,set,90,32.40,2916.00,2025-09-05
+INV-2025-438,Ice & Glassware Co,Rocks Glasses,glassware,set,110,21.40,2354.00,2025-09-05
+INV-2025-439,Ice & Glassware Co,Highball Glasses,glassware,set,130,18.90,2457.00,2025-09-05
+INV-2025-440,Ice & Glassware Co,Martini Glasses,glassware,set,70,28.70,2009.00,2025-09-05
+INV-2025-441,Barrel & Cask Co,Whiskey Barrels,equipment,each,20,245.80,4916.00,2025-09-05
+INV-2025-442,Barrel & Cask Co,Wine Barrels,equipment,each,15,198.90,2983.50,2025-09-05
+INV-2025-443,Barrel & Cask Co,Bourbon Barrels,equipment,each,25,268.50,6712.50,2025-09-05
+INV-2025-444,Barrel & Cask Co,Sherry Casks,equipment,each,10,385.60,3856.00,2025-09-05
+INV-2025-445,Barrel & Cask Co,Port Barrels,equipment,each,12,325.40,3904.80,2025-09-05
+INV-2025-446,Barrel & Cask Co,Cognac Barrels,equipment,each,8,485.90,3887.20,2025-09-05
+INV-2025-447,Barrel & Cask Co,Oak Staves,equipment,pack,50,28.70,1435.00,2025-09-05
+INV-2025-448,Barrel & Cask Co,Barrel Heads,equipment,pair,30,42.80,1284.00,2025-09-05
+INV-2025-449,Barrel & Cask Co,Aging Chips,equipment,bag,100,12.50,1250.00,2025-09-05
+INV-2025-450,Barrel & Cask Co,Barrel Rings,equipment,set,40,18.90,756.00,2025-09-05
+INV-2025-451,Bar Equipment Co,Shakers,equipment,each,50,24.60,1230.00,2025-09-05
+INV-2025-452,Bar Equipment Co,Jiggers,equipment,each,100,8.90,890.00,2025-09-05
+INV-2025-453,Bar Equipment Co,Strainers,equipment,each,80,12.50,1000.00,2025-09-05
+INV-2025-454,Bar Equipment Co,Bar Spoons,equipment,each,120,6.80,816.00,2025-09-05
+INV-2025-455,Bar Equipment Co,Muddlers,equipment,each,90,15.40,1386.00,2025-09-05
+INV-2025-456,Bar Equipment Co,Bottle Openers,equipment,each,200,4.20,840.00,2025-09-05
+INV-2025-457,Bar Equipment Co,Corkscrews,equipment,each,150,18.90,2835.00,2025-09-05
+INV-2025-458,Bar Equipment Co,Wine Aerators,equipment,each,60,32.40,1944.00,2025-09-05
+INV-2025-459,Bar Equipment Co,Decanters,equipment,each,40,68.70,2748.00,2025-09-05
+INV-2025-460,Bar Equipment Co,Pour Spouts,equipment,pack,180,3.80,684.00,2025-09-05
+INV-2025-461,Gift & Accessories,Gift Boxes,packaging,each,300,8.90,2670.00,2025-09-05
+INV-2025-462,Gift & Accessories,Wine Bags,packaging,each,500,3.20,1600.00,2025-09-05
+INV-2025-463,Gift & Accessories,Ribbon,packaging,roll,200,2.40,480.00,2025-09-05
+INV-2025-464,Gift & Accessories,Gift Cards,gift,each,1000,1.50,1500.00,2025-09-05
+INV-2025-465,Gift & Accessories,Tissue Paper,packaging,pack,150,4.80,720.00,2025-09-05
+INV-2025-466,Gift & Accessories,Cork Boards,accessory,each,80,24.60,1968.00,2025-09-05
+INV-2025-467,Gift & Accessories,Wine Stoppers,accessory,each,200,6.80,1360.00,2025-09-05
+INV-2025-468,Gift & Accessories,Bottle Holders,accessory,each,120,18.90,2268.00,2025-09-05
+INV-2025-469,Gift & Accessories,Coasters,accessory,set,180,12.50,2250.00,2025-09-05
+INV-2025-470,Gift & Accessories,Napkins,supplies,pack,400,2.80,1120.00,2025-09-05
+INV-2025-471,Security & Storage,Security Tags,equipment,pack,500,1.80,900.00,2025-09-05
+INV-2025-472,Security & Storage,Bottle Locks,equipment,each,200,8.90,1780.00,2025-09-05
+INV-2025-473,Security & Storage,Display Cases,equipment,each,30,185.60,5568.00,2025-09-05
+INV-2025-474,Security & Storage,Wine Racks,equipment,each,50,68.70,3435.00,2025-09-05
+INV-2025-475,Security & Storage,Storage Bins,equipment,each,100,24.60,2460.00,2025-09-05
+INV-2025-476,Security & Storage,Inventory Tags,supplies,pack,1000,0.80,800.00,2025-09-05
+INV-2025-477,Security & Storage,Price Tags,supplies,pack,800,1.20,960.00,2025-09-05
+INV-2025-478,Security & Storage,Shelf Labels,supplies,pack,600,1.50,900.00,2025-09-05
+INV-2025-479,Security & Storage,Security Cameras,equipment,each,20,245.80,4916.00,2025-09-05
+INV-2025-480,Security & Storage,Alarm System,equipment,set,5,485.90,2429.50,2025-09-05
