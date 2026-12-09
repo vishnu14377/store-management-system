@@ -1,9 +1,14 @@
 import aiosqlite
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Optional, List, Dict, Any
-import json
-from datetime import datetime, timezone
+from typing import AsyncIterator, Optional, List, Dict, Any
+from dotenv import load_dotenv
+
+# Load backend/.env before reading DATABASE_URL so a value set there takes effect
+# for every importer (the API server and the seed scripts). Variables already
+# exported in the shell win over the file.
+load_dotenv(Path(__file__).parent / '.env')
 
 DATABASE_URL = os.environ.get('DATABASE_URL', 'sqlite:///./liquor_store.db')
 DB_FILE = DATABASE_URL.replace('sqlite:///', '')
@@ -136,6 +141,24 @@ class Database:
             cursor = await db.executemany(query, params_list)
             await db.commit()
             return cursor.rowcount
+
+    @asynccontextmanager
+    async def transaction(self) -> AsyncIterator[aiosqlite.Connection]:
+        """Run several statements on one connection as a single transaction.
+
+        BEGIN IMMEDIATE takes the write lock up front, so reads made inside the
+        block (for example a points balance) cannot change before the commit.
+        Any exception rolls back every statement executed in the block.
+        """
+        async with aiosqlite.connect(self.db_path) as conn:
+            conn.row_factory = aiosqlite.Row
+            await conn.execute("BEGIN IMMEDIATE")
+            try:
+                yield conn
+            except BaseException:
+                await conn.rollback()
+                raise
+            await conn.commit()
 
 # Global database instance
 db = Database()

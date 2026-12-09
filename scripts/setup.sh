@@ -21,6 +21,19 @@ cd frontend
 yarn install
 cd ..
 
+# Create backend/.env with a random JWT signing key (the server refuses to start without one)
+if [ ! -f backend/.env ]; then
+    echo "🔑 Creating backend/.env with a random JWT_SECRET_KEY..."
+    python3 - <<'PY'
+import secrets
+from pathlib import Path
+
+template = Path("backend/.env.example").read_text()
+key_line = "JWT_SECRET_KEY=" + secrets.token_urlsafe(32) + "\n"
+Path("backend/.env").write_text(template.replace("JWT_SECRET_KEY=\n", key_line, 1))
+PY
+fi
+
 # Initialize database
 echo "🗄️  Initializing SQLite database..."
 python migrate_to_sqlite.py
@@ -89,7 +102,7 @@ if result:
     print('2. Run Task: \"Start Backend\"')
     print('3. Run Task: \"Start Frontend\"')
     print('4. Open http://localhost:3000')
-    print('\\nDefault login: admin_2025 / admin123')
+    print('\\nDemo logins: admin_2025 / admin123 (admin), employee01 / emp123 (employee)')
 else:
     print('\\n❌ Setup failed! Please check the errors above.')
 "
@@ -100,6 +113,6 @@ echo "1. Use VS Code tasks to start backend/frontend"
 echo "2. Use F5 to debug"
 echo "3. Access the app at http://localhost:3000"
 echo ""
-echo "Login credentials:"
-echo "  Username: admin_2025"
-echo "  Password: admin123"
+echo "Demo logins:"
+echo "  admin_2025 / admin123  (admin)"
+echo "  employee01 / emp123    (employee)"

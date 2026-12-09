@@ -4,15 +4,15 @@ Script to populate the SQLite database with sample data for testing
 """
 import asyncio
 import sys
-import os
 import uuid
 import random
 from datetime import datetime, timezone
+from pathlib import Path
 from passlib.context import CryptContext
 
-# Add backend directory to path
-sys.path.append('/app/backend')
-from database import db
+# Make backend/database.py importable when run from any directory
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'backend'))
+from database import db  # noqa: E402
 
 # Password hashing
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -48,7 +48,7 @@ async def populate_sample_data():
     # Create a second employee
     employee_2 = {
         'id': str(uuid.uuid4()),
-        'username': 'employee_001',
+        'username': 'employee01',
         'password_hash': get_password_hash('emp123'),
         'role': 'employee',
         'created_at': datetime.now(timezone.utc).isoformat()
@@ -244,10 +244,9 @@ async def populate_sample_data():
     print(f"   📦 Inventory Items: {len(inventory_items)}")
     print(f"   👤 Customers: {len(customers)}")
     print(f"   💰 Sales: {len(sample_sales)}")
-    print("\n🔑 Login Credentials:")
-    print("   Username: admin_2025")
-    print("   Password: admin123")
-    print("   Role: Admin")
+    print("\n🔑 Demo logins:")
+    print("   admin_2025 / admin123  (admin)")
+    print("   employee01 / emp123    (employee)")
 
 if __name__ == "__main__":
     asyncio.run(populate_sample_data())

@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """
-Migration script to convert existing MongoDB data to SQLite and create sample data
+Create the SQLite schema and insert sample data (used by scripts/setup.sh and
+scripts/reset_db.sh). Run from the repository root.
+
+Demo logins created here:
+  admin_2025 / admin123  (admin)
+  employee01 / emp123    (employee)
 """
 import asyncio
-import sqlite3
 import uuid
 from datetime import datetime, timezone
 import random
+from passlib.context import CryptContext
 from backend.database import db
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 async def create_sample_data():
     """Create sample data for the liquor store"""
@@ -22,14 +29,14 @@ async def create_sample_data():
         {
             'id': str(uuid.uuid4()),
             'username': 'admin_2025',
-            'password_hash': '$2b$12$LQv3c1yqBwEHxPuNYjsmP.DotKdHKjGjgD5NKeYr5Qs.t/XheBWRC',  # admin123
+            'password_hash': pwd_context.hash('admin123'),
             'role': 'admin',
             'created_at': datetime.now(timezone.utc).isoformat()
         },
         {
             'id': str(uuid.uuid4()),
             'username': 'employee01',
-            'password_hash': '$2b$12$9Xz1F9vE2J8K1a7c3b5QYuCKf5m8n9p0q1r2s3t4u5v6w7x8y9z0',  # emp123
+            'password_hash': pwd_context.hash('emp123'),
             'role': 'employee', 
             'created_at': datetime.now(timezone.utc).isoformat()
         }
@@ -174,10 +181,9 @@ async def create_sample_data():
     
     print("\n🎉 Sample data creation completed!")
     print(f"📊 Database created at: {db.db_path}")
-    print("\n📝 Login credentials:")
-    print("  Username: admin_2025")
-    print("  Password: admin123")
-    print("  Role: Admin")
+    print("\n📝 Demo logins:")
+    print("  admin_2025 / admin123  (admin)")
+    print("  employee01 / emp123    (employee)")
     
     # Display inventory quantities
     inventory_data = await db.execute_query("SELECT brand, quantity FROM inventory")

@@ -44,3 +44,10 @@ warn_unused_ignores = true
 warn_no_return = true
 warn_unreachable = true
 strict_equality = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # passlib 1.7.4 imports the stdlib crypt module, deprecated since Python 3.11
+    "ignore:'crypt' is deprecated:DeprecationWarning",
+]

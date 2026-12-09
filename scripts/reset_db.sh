@@ -43,4 +43,4 @@ asyncio.run(verify_reset())
 
 echo ""
 echo "✅ Database reset completed!"
-echo "You can now register with any username (vishnu, admin, etc.)"
+echo "Demo logins: admin_2025 / admin123 (admin), employee01 / emp123 (employee)"

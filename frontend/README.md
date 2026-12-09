@@ -6,7 +6,7 @@ React 19 single-page app for the SpiritStock store management system. It talks t
 
 | Path | Contents |
 | --- | --- |
-| `src/App.js` | The whole application: auth context, login/registration, dashboard and the POS, Inventory, Customers, Analytics, Alerts and Reports tabs |
+| `src/App.js` | The whole application: auth context, login/registration, dashboard and the POS, Inventory, Customers, Analytics, Alerts and Reports tabs. An axios interceptor sends the stored login token as `Authorization: Bearer <token>` on every API call and returns to the login screen when the backend answers 401 |
 | `src/components/ui/` | shadcn/ui components (Radix UI primitives styled with Tailwind CSS) |
 | `src/hooks/`, `src/lib/` | Toast hook and the `cn` class-name helper |
 | `craco.config.js` | CRACO overrides for Create React App 5: the `@` alias for `src/` and the optional `DISABLE_HOT_RELOAD` switch |

@@ -39,6 +39,48 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Product types offered in the Add and Edit product dialogs. Values are lowercase
+// because analytics filter on the exact stored value; the API lowercases too.
+const PRODUCT_TYPES = [
+  { value: 'beer', label: 'Beer' },
+  { value: 'wine', label: 'Wine' },
+  { value: 'whiskey', label: 'Whiskey' },
+  { value: 'vodka', label: 'Vodka' },
+  { value: 'rum', label: 'Rum' },
+  { value: 'gin', label: 'Gin' },
+  { value: 'other', label: 'Other' },
+];
+
+// Imported products can have other types (e.g. "tequila"); keep the current one selectable.
+const productTypeOptions = (currentType) =>
+  !currentType || PRODUCT_TYPES.some((option) => option.value === currentType)
+    ? PRODUCT_TYPES
+    : [...PRODUCT_TYPES, { value: currentType, label: currentType }];
+
+// Every API call sends the stored login token. When the backend answers 401
+// (missing, expired or invalid token) the session is cleared and the login
+// screen is shown again. A failed login itself is left to the login form.
+let handleUnauthorized = () => {};
+
+axios.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const isLoginRequest = error.config?.url?.endsWith('/auth/login');
+    if (error.response?.status === 401 && !isLoginRequest) {
+      handleUnauthorized();
+    }
+    return Promise.reject(error);
+  }
+);
+
 // Auth context
 const AuthContext = React.createContext();
 
@@ -77,6 +119,19 @@ const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  useEffect(() => {
+    handleUnauthorized = () => {
+      // Several requests can fail at once; only the first one shows a message
+      if (localStorage.getItem('token')) {
+        toast({ title: "Session expired", description: "Please sign in again.", variant: "destructive" });
+      }
+      logout();
+    };
+    return () => {
+      handleUnauthorized = () => {};
+    };
+  }, []);
+
   return (
     <AuthContext.Provider value={{ user, login, logout, loading }}>
       {children}
@@ -89,7 +144,6 @@ const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isRegistering, setIsRegistering] = useState(false);
-  const [role, setRole] = useState('employee');
   const { login } = useAuth();
 
   const handleLogin = async (e) => {
@@ -106,7 +160,7 @@ const Login = () => {
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(`${API}/auth/register`, { username, password, role });
+      await axios.post(`${API}/auth/register`, { username, password });
       toast({ title: "Registration successful!", description: "Please login with your new account." });
       setIsRegistering(false);
     } catch (error) {
@@ -152,18 +206,9 @@ const Login = () => {
               />
             </div>
             {isRegistering && (
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Role</label>
-                <Select value={role} onValueChange={setRole}>
-                  <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
-                    <SelectValue placeholder="Select your role" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="admin">Administrator</SelectItem>
-                    <SelectItem value="employee">Employee</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+              <p className="text-sm text-gray-600">
+                New accounts get the employee role. Admin accounts are created by the seed scripts.
+              </p>
             )}
             <Button type="submit" className="w-full h-12 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium">
               {isRegistering ? 'Create Account' : 'Sign In'}
@@ -588,8 +633,11 @@ const POSSystem = () => {
 
 // Enhanced Inventory Management
 const InventoryManagement = () => {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [inventory, setInventory] = useState([]);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [editItem, setEditItem] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [newItem, setNewItem] = useState({
     brand: '',
@@ -638,10 +686,47 @@ const InventoryManagement = () => {
     }
   };
 
+  const saveEditedItem = async () => {
+    try {
+      await axios.put(`${API}/inventory/${editItem.id}`, {
+        brand: editItem.brand,
+        type: editItem.type,
+        size_ml: parseInt(editItem.size_ml),
+        quantity: parseInt(editItem.quantity),
+        reorder_level: parseInt(editItem.reorder_level),
+        price: parseFloat(editItem.price)
+      });
+      toast({ title: "Product updated", description: `${editItem.brand} saved` });
+      setEditItem(null);
+      fetchInventory();
+    } catch (error) {
+      const detail = error.response?.data?.detail;
+      toast({ title: "Update failed", description: typeof detail === 'string' ? detail : "Check the values and try again", variant: "destructive" });
+    }
+  };
+
+  const deleteItem = async (item) => {
+    if (!window.confirm(`Delete ${item.brand} (${item.size_ml}ml)? This cannot be undone.`)) {
+      return;
+    }
+    try {
+      await axios.delete(`${API}/inventory/${item.id}`);
+      toast({ title: "Product deleted", description: `${item.brand} removed from inventory` });
+      fetchInventory();
+    } catch (error) {
+      toast({ title: "Delete failed", description: error.response?.data?.detail, variant: "destructive" });
+    }
+  };
+
   const filteredInventory = inventory.filter(item =>
     item.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
     item.type.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const editField = (field) => ({
+    value: editItem?.[field] ?? '',
+    onChange: (e) => setEditItem({ ...editItem, [field]: e.target.value })
+  });
 
   return (
     <Card className="shadow-lg border-0">
@@ -660,6 +745,7 @@ const InventoryManagement = () => {
               className="w-64"
             />
           </div>
+          {isAdmin && (
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
               <Button className="bg-gradient-to-r from-blue-600 to-purple-600">
@@ -697,13 +783,9 @@ const InventoryManagement = () => {
                         <SelectValue placeholder="Select type" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="beer">Beer</SelectItem>
-                        <SelectItem value="wine">Wine</SelectItem>
-                        <SelectItem value="whiskey">Whiskey</SelectItem>
-                        <SelectItem value="vodka">Vodka</SelectItem>
-                        <SelectItem value="rum">Rum</SelectItem>
-                        <SelectItem value="gin">Gin</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
+                        {PRODUCT_TYPES.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -744,8 +826,58 @@ const InventoryManagement = () => {
               </div>
             </DialogContent>
           </Dialog>
+          )}
         </div>
       </CardHeader>
+      <Dialog open={editItem !== null} onOpenChange={(open) => { if (!open) setEditItem(null); }}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Edit Product</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Brand Name</label>
+              <Input {...editField('brand')} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Size (ml)</label>
+                <Input type="number" {...editField('size_ml')} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Type</label>
+                <Select value={editItem?.type ?? ''} onValueChange={(value) => setEditItem({ ...editItem, type: value })}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {productTypeOptions(editItem?.type).map((option) => (
+                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Quantity</label>
+                <Input type="number" {...editField('quantity')} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Reorder Level</label>
+                <Input type="number" {...editField('reorder_level')} />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Price ($)</label>
+              <Input type="number" step="0.01" {...editField('price')} />
+            </div>
+            <Button onClick={saveEditedItem} className="w-full">
+              Save Changes
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       <CardContent>
         <Table>
           <TableHeader>
@@ -756,7 +888,7 @@ const InventoryManagement = () => {
               <TableHead>Stock</TableHead>
               <TableHead>Reorder Level</TableHead>
               <TableHead>Price</TableHead>
-              <TableHead>Actions</TableHead>
+              {isAdmin && <TableHead>Actions</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -779,16 +911,18 @@ const InventoryManagement = () => {
                 </TableCell>
                 <TableCell>{item.reorder_level}</TableCell>
                 <TableCell className="font-semibold">${item.price}</TableCell>
+                {isAdmin && (
                 <TableCell>
                   <div className="flex space-x-2">
-                    <Button size="sm" variant="outline">
+                    <Button size="sm" variant="outline" aria-label={`Edit ${item.brand}`} onClick={() => setEditItem({ ...item })}>
                       <Edit className="w-3 h-3" />
                     </Button>
-                    <Button size="sm" variant="outline">
+                    <Button size="sm" variant="outline" aria-label={`Delete ${item.brand}`} onClick={() => deleteItem(item)}>
                       <Trash2 className="w-3 h-3" />
                     </Button>
                   </div>
                 </TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>
@@ -1057,95 +1191,77 @@ const AlertsManagement = () => {
   );
 };
 
-// Enhanced Reports Management (previously Invoice Processor)
+// Reports Management: supplier invoice and sales report imports (admin only)
 const ReportsManagement = () => {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isProcessing, setIsProcessing] = useState(false);
   const [activeTab, setActiveTab] = useState('invoices');
+  const [lastResult, setLastResult] = useState(null);
 
-  const handleInvoiceUpload = async (event) => {
-    const file = event.target.files[0];
+  const uploadFile = async (event, endpoint, label) => {
+    const input = event.target;
+    const file = input.files[0];
     if (!file) return;
 
     setIsProcessing(true);
     setUploadProgress(0);
-
-    // Simulate progress
-    const progressInterval = setInterval(() => {
-      setUploadProgress(prev => {
-        if (prev >= 90) {
-          clearInterval(progressInterval);
-          return prev;
-        }
-        return prev + 10;
-      });
-    }, 200);
+    setLastResult(null);
 
     const formData = new FormData();
     formData.append('file', file);
 
     try {
-      const response = await axios.post(`${API}/invoices/process`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
-      
-      setUploadProgress(100);
-      toast({ 
-        title: "Invoice processed successfully!", 
-        description: `Updated ${response.data.updates?.length || 0} items` 
-      });
-    } catch (error) {
-      toast({ 
-        title: "Failed to process invoice", 
-        description: error.response?.data?.detail || "Please check file format",
-        variant: "destructive" 
-      });
-    } finally {
-      setIsProcessing(false);
-      setUploadProgress(0);
-      clearInterval(progressInterval);
-    }
-  };
-
-  const handleSalesReportUpload = async (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    setIsProcessing(true);
-    setUploadProgress(0);
-
-    // Simulate progress for sales report processing
-    const progressInterval = setInterval(() => {
-      setUploadProgress(prev => {
-        if (prev >= 90) {
-          clearInterval(progressInterval);
-          return prev;
+      const response = await axios.post(`${API}/${endpoint}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        onUploadProgress: (progress) => {
+          if (progress.total) {
+            setUploadProgress(Math.round((progress.loaded * 100) / progress.total));
+          }
         }
-        return prev + 15;
       });
-    }, 300);
-
-    try {
-      // For now, simulate sales report processing
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      setUploadProgress(100);
-      toast({ 
-        title: "Sales report processed successfully!", 
-        description: "Inventory updated based on sales data" 
+      const updates = response.data.updates || [];
+      const warnings = updates.filter(line => line.startsWith('Warning'));
+      setLastResult({ label, fileName: file.name, updates });
+      toast({
+        title: `${label} processed`,
+        description: `${updates.length - warnings.length} rows applied${warnings.length ? `, ${warnings.length} not matched` : ''}`
       });
     } catch (error) {
-      toast({ 
-        title: "Failed to process sales report", 
-        description: "Please check file format and try again",
-        variant: "destructive" 
+      const detail = error.response?.data?.detail;
+      toast({
+        title: `Failed to process ${label.toLowerCase()}`,
+        description: typeof detail === 'string' ? detail : "Please check the file format",
+        variant: "destructive"
       });
     } finally {
       setIsProcessing(false);
       setUploadProgress(0);
-      clearInterval(progressInterval);
+      input.value = '';  // allow re-uploading the same file
     }
   };
+
+  const handleInvoiceUpload = (event) => uploadFile(event, 'invoices/process', 'Invoice');
+  const handleSalesReportUpload = (event) => uploadFile(event, 'sales/process-report', 'Sales report');
+
+  if (!isAdmin) {
+    return (
+      <Card className="shadow-lg border-0">
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <FileText className="w-5 h-5 mr-2" />
+            Reports & Document Processing
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-gray-600">
+            Importing supplier invoices and sales reports changes stock levels and is limited to admin accounts.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card className="shadow-lg border-0">
@@ -1169,13 +1285,13 @@ const ReportsManagement = () => {
                 <Upload className="w-12 h-12 text-blue-500 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-blue-900 mb-2">Upload Supplier Invoice</h3>
                 <p className="text-blue-700 mb-4">
-                  AI will analyze your PDF or Excel invoice and automatically update inventory
+                  Line items are read from the invoice's columns and added to inventory
                 </p>
                 
                 {isProcessing && activeTab === 'invoices' && (
                   <div className="mb-4">
                     <Progress value={uploadProgress} className="w-full" />
-                    <p className="text-sm text-blue-600 mt-2">Processing invoice... {uploadProgress}%</p>
+                    <p className="text-sm text-blue-600 mt-2">Uploading invoice... {uploadProgress}%</p>
                   </div>
                 )}
                 
@@ -1201,10 +1317,10 @@ const ReportsManagement = () => {
             <div className="bg-gray-50 p-4 rounded-lg">
               <h4 className="font-semibold mb-2">How it works:</h4>
               <ol className="text-sm text-gray-600 space-y-1">
-                <li>1. Upload your supplier invoice (PDF or Excel)</li>
-                <li>2. AI extracts product details: brand, size, quantity, price</li>
-                <li>3. System automatically updates inventory levels</li>
-                <li>4. New products are added if not found</li>
+                <li>1. Upload your supplier invoice (Excel, or a PDF with a ruled table or one item per line)</li>
+                <li>2. Columns are matched by header name: brand, size, type, quantity and unit price</li>
+                <li>3. Matching products (same brand, size and type) are topped up</li>
+                <li>4. New products are added with a reorder level of 10</li>
               </ol>
             </div>
           </TabsContent>
@@ -1215,13 +1331,13 @@ const ReportsManagement = () => {
                 <Download className="w-12 h-12 text-green-500 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-green-900 mb-2">Upload Sales Report</h3>
                 <p className="text-green-700 mb-4">
-                  Process external sales data and automatically deduct from inventory
+                  Process external sales data and deduct the sold quantities from inventory
                 </p>
                 
                 {isProcessing && activeTab === 'sales' && (
                   <div className="mb-4">
                     <Progress value={uploadProgress} className="w-full" />
-                    <p className="text-sm text-green-600 mt-2">Processing sales report... {uploadProgress}%</p>
+                    <p className="text-sm text-green-600 mt-2">Uploading sales report... {uploadProgress}%</p>
                   </div>
                 )}
                 
@@ -1247,14 +1363,25 @@ const ReportsManagement = () => {
             <div className="bg-gray-50 p-4 rounded-lg">
               <h4 className="font-semibold mb-2">Sales Report Processing:</h4>
               <ol className="text-sm text-gray-600 space-y-1">
-                <li>1. Upload your sales report with product and quantity data</li>
+                <li>1. Upload your sales report with brand, size, type and quantity columns</li>
                 <li>2. System matches products with existing inventory</li>
-                <li>3. Quantities are automatically deducted from stock</li>
+                <li>3. Quantities are deducted from stock (never below zero)</li>
                 <li>4. Low stock alerts are triggered if needed</li>
               </ol>
             </div>
           </TabsContent>
         </Tabs>
+
+        {lastResult && (
+          <div className="mt-6 bg-white border rounded-lg p-4">
+            <h4 className="font-semibold mb-2">{lastResult.label}: {lastResult.fileName}</h4>
+            <ul className="text-sm text-gray-600 space-y-1 max-h-48 overflow-y-auto">
+              {lastResult.updates.map((line, index) => (
+                <li key={index}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

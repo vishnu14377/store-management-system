@@ -5,8 +5,7 @@ The repository ships a VS Code workspace configuration in `.vscode/` with recomm
 ## Before you start
 
 - `.vscode/settings.json` sets `python.defaultInterpreterPath` to `/root/.venv/bin/python`, the path used in the environment the project was originally built in. Point it at your own virtual environment (for example `backend/.venv/bin/python`).
-- The backend reads `backend/.env` (copy `backend/.env.example`). The frontend reads `frontend/.env` or `frontend/.env.local` (copy `frontend/.env.example`).
-- Install `bcrypt` in the backend environment (`pip install bcrypt`); passlib needs it for login and registration and it is not listed in `requirements.txt`.
+- The backend reads `backend/.env` (copy `backend/.env.example`) and refuses to start until `JWT_SECRET_KEY` is set there or in the shell. The Setup Project task creates `backend/.env` with a random key when the file does not exist. The frontend reads `frontend/.env` or `frontend/.env.local` (copy `frontend/.env.example`).
 
 ## Recommended extensions
 
@@ -23,18 +22,18 @@ Run with `Ctrl+Shift+P` -> "Tasks: Run Task".
 
 | Task | Command | Working directory |
 | --- | --- | --- |
-| Setup Project | `scripts/setup.sh` (pip install, yarn install, seed via `migrate_to_sqlite.py`, move the DB into `backend/`) | repository root |
+| Setup Project | `scripts/setup.sh` (pip install, yarn install, create `backend/.env` with a random `JWT_SECRET_KEY` if missing, seed via `migrate_to_sqlite.py`, move the DB into `backend/`) | repository root |
 | Initialize Database | `python migrate_to_sqlite.py` | repository root |
 | Reset Database | `scripts/reset_db.sh` (delete and re-seed the DB) | repository root |
 | Start Backend | `uvicorn server:app --host 0.0.0.0 --port 8001 --reload` | `backend/` |
 | Start Frontend | `yarn start` | `frontend/` |
-| Install Backend Dependencies | `pip install -r requirements.txt` | `backend/` |
+| Install Backend Dependencies | `pip install -r requirements-dev.txt` (runtime packages plus pytest, black, isort and flake8) | `backend/` |
 | Install Frontend Dependencies | `yarn install` | `frontend/` |
 | Build Frontend | `yarn build` | `frontend/` |
-| Run Backend Tests | `python backend_test_sqlite.py` (needs a running backend and `aiohttp`; the task sets no environment, so export `REACT_APP_BACKEND_URL=http://localhost:8001` before starting VS Code, otherwise the script targets the original hosted preview URL) | repository root |
-| Format Python Code | `black backend/` | repository root |
+| Run Backend Tests | `python -m pytest -q` (needs `pip install -r requirements-dev.txt`; no running server required) | `backend/` |
+| Format Python Code | `black backend/` (needs `pip install -r requirements-dev.txt`) | repository root |
 
-Note: the seed data written by `migrate_to_sqlite.py` (used by Setup Project, Initialize Database and Reset Database) contains pre-computed password hashes that do not match the `admin_2025` / `admin123` login printed by the script. To get a working sample login, run `PYTHONPATH=. python ../populate_sample_data.py` from `backend/`, or register a new account in the UI.
+The seed scripts (`migrate_to_sqlite.py`, used by Setup Project, Initialize Database and Reset Database, and `populate_sample_data.py`) create two demo logins: `admin_2025` / `admin123` (admin) and `employee01` / `emp123` (employee). Accounts registered in the UI always get the employee role.
 
 ## Debug configurations
 
