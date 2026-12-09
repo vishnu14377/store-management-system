@@ -35,7 +35,7 @@ SECRET_KEY = "your-secret-key-here-change-in-production"
 ALGORITHM = "HS256"
 
 # Google Vision API setup
-GOOGLE_API_KEY = os.environ.get('GOOGLE_API_KEY', '***REMOVED***')
+GOOGLE_API_KEY = os.environ.get('GOOGLE_API_KEY')
 
 # Models
 class Employee(BaseModel):

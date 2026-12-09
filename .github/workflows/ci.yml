@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (FastAPI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: sqlite:///./ci.db
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Byte-compile sources
+        run: python -m compileall -q . ../migrate_to_sqlite.py ../populate_sample_data.py
+
+      - name: Import application
+        run: python -c "import server; print(len(server.app.routes), 'routes registered')"
+
+      - name: API smoke test (inventory, sale, loyalty points, low-stock alert)
+        run: |
+          uvicorn server:app --host 127.0.0.1 --port 8001 > uvicorn.log 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8001/api/inventory > /dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8001/api/dashboard/stats
+          ITEM_ID=$(curl -fsS -X POST http://127.0.0.1:8001/api/inventory \
+            -H 'Content-Type: application/json' \
+            -d '{"brand":"CI Gin","size_ml":750,"type":"gin","quantity":12,"reorder_level":10,"price":20.0}' \
+            | python -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+          curl -fsS -X POST http://127.0.0.1:8001/api/sales \
+            -H 'Content-Type: application/json' \
+            -d "{\"customer_mobile\":\"5550000000\",\"items\":[{\"inventory_id\":\"$ITEM_ID\",\"quantity\":3,\"price\":20.0}]}"
+          curl -fsS http://127.0.0.1:8001/api/customers/5550000000 \
+            | python -c 'import json,sys; c=json.load(sys.stdin); assert c["points_balance"] == 60, c'
+          curl -fsS http://127.0.0.1:8001/api/alerts \
+            | python -c 'import json,sys; a=json.load(sys.stdin); assert len(a) == 1 and a[0]["alert_type"] == "low_stock", a'
+          curl -fsS http://127.0.0.1:8001/api/analytics/top-sellers/gin \
+            | python -c 'import json,sys; r=json.load(sys.stdin); assert r[0]["total_sold"] == 3, r'
+
+      - name: Show server log on failure
+        if: failure()
+        run: cat uvicorn.log || true
+
+  frontend:
+    name: Frontend (React build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --non-interactive
+
+      - name: Production build
+        run: yarn build
+        env:
+          REACT_APP_BACKEND_URL: http://localhost:8001
